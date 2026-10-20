@@ -139,7 +139,7 @@ ul.task-list li input[type="checkbox"] {
   <li><a href="#the-test-that-hasnt-happened-yet" id="toc-the-test-that-hasnt-happened-yet" class="nav-link" data-scroll-target="#the-test-that-hasnt-happened-yet">The test that hasn’t happened yet</a></li>
   <li><a href="#appendix-data-and-method" id="toc-appendix-data-and-method" class="nav-link" data-scroll-target="#appendix-data-and-method">Appendix: data and method</a></li>
   </ul>
-</nav>
+<div class="quarto-code-links"><h2>Code Links</h2><ul><li><a href="https://github.com/aadhavr/guarantee-prices"><i class="bi bi-github"></i>Code and data</a></li></ul></div></nav>
     </div>
 <!-- main -->
 <main class="content" id="quarto-document-content">
@@ -147,7 +147,7 @@ ul.task-list li input[type="checkbox"] {
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
 <h1 class="title">The bond market trusts an unbuilt data center more than the neocloud that rents it.</h1>
-<p class="subtitle lead">More than 16,000 FINRA trades in six bonds show how far lenders separated a neocloud’s buildings from the neocloud itself, with deal terms checked against SEC filings.</p>
+<p class="subtitle lead">More than 24,000 FINRA trades in six bonds show how far lenders separated a neocloud’s buildings from the neocloud itself, with deal terms checked against SEC filings.</p>
   <div class="quarto-categories">
     <div class="quarto-category">AI</div>
     <div class="quarto-category">finance</div>
@@ -187,16 +187,16 @@ ul.task-list li input[type="checkbox"] {
 <p>Seven months earlier, the same landlord, financing buildings for the same tenant, had borrowed at about the same price as CoreWeave itself, and nearly three percentage points more than a comparable building with Google behind the rent.<a href="#fn4" class="footnote-ref" id="fnref4" role="doc-noteref"><sup>4</sup></a></p>
 <p>In between, the bond market changed its mind about something important: does a data center leased to a neocloud carry the neocloud’s risk? In November 2025, it did; by the summer of 2026, it clearly didn’t. When CoreWeave’s own bonds sold off hard in July, its landlord’s bonds barely noticed.</p>
 <p>In my <a href="https://www.aadhavrajesh.com/posts/ai-datacenter-leases/index.html">last post</a>, I ended by asking who carries the risk of the AI buildout. This post is my answer, told through how lenders decided. In this post, I’ll show you when it happened, why the obvious explanation for it is wrong, and why I think the market has priced the risk it can see while ignoring the one that matters most.</p>
-<p>Once lenders decided a CoreWeave building was safe even if CoreWeave wasn’t, financing that building got cheaper by more than 3.6 percentage points a year, about $339,000 per megawatt. That’s a powerful incentive to build more data centers, and to finance them through landlords rather than through the neoclouds that will fill them. But the confidence behind that discount rests on one assumption: that if a tenant fails, someone else will want the space. The more buildings this cheap money creates, the more spare capacity there would be in a downturn, and the weaker that assumption becomes. In other words, the market’s belief that these buildings are safe is making the scenario that would prove it wrong more likely. Let’s dive into it.</p>
+<p>Since lenders decided a CoreWeave building was safe even if CoreWeave wasn’t, the building’s bonds have traded 3.6 percentage points tighter than CoreWeave’s. On the building’s debt, that is about $339,000 per megawatt per year. That’s a powerful incentive to build more data centers, and to finance them through landlords rather than through the neoclouds that will fill them. But the confidence behind that discount rests on one assumption: that if a tenant fails, someone else will want the space. The more buildings this cheap money creates, the more spare capacity there would be in a downturn, and the weaker that assumption becomes. In other words, the market’s belief that these buildings are safe is making the scenario that would prove it wrong more likely. Let’s dive into it.</p>
 <section id="but-first-bonds-and-neoclouds" class="level2">
 <h2 class="anchored" data-anchor-id="but-first-bonds-and-neoclouds">But first, bonds and neoclouds</h2>
 <p>CoreWeave is a neocloud: it rents out GPU computing to AI labs and big tech. It mostly doesn’t own its buildings. It leases them from landlords like Applied Digital, often former bitcoin miners with the grid connections that AI data centers now need.<a href="#fn5" class="footnote-ref" id="fnref5" role="doc-noteref"><sup>5</sup></a> The landlords borrow to build, CoreWeave borrows to fill the buildings with GPUs, and both sell bonds.</p>
 <p>A bond is a loan that trades. A bond’s spread is the yield on the bond minus the yield on a U.S. Treasury of the same maturity, in basis points (100 bp = one percentage point). Treasuries are as close to risk-free as it gets, so the spread is the price investors charge for the risk that this borrower doesn’t pay them back. A stock price can reflect hype or growth or any other number of factors. A bond can only pay you back or not, so its spread is the cleanest public read on how worried the people whose money is on the line are.</p>
-<p>So with that context, the bond market gives us a natural experiment to run. Applied Digital’s bonds are secured by buildings and the rent CoreWeave pays on them. CoreWeave’s own bonds are secured by nothing in particular. If the market thinks the building’s fate is CoreWeave’s fate, the two should move together.</p>
+<p>So with that context, the bond market gives us a useful comparison. Applied Digital’s bonds are secured by buildings and the rent CoreWeave pays on them. CoreWeave’s own bonds are secured by nothing in particular. If the market thinks the building’s fate is CoreWeave’s fate, the two should move together.</p>
 </section>
 <section id="november-2025-coreweave" class="level2">
 <h2 class="anchored" data-anchor-id="november-2025-coreweave">November 2025: CoreWeave</h2>
-<p>Eight days apart in November 2025, two landlords sold almost identical bonds: five-year notes, secured by a data center and its rent, repaid in installments starting around when the buildings are finished. The difference was the tenant.</p>
+<p>Eight days apart in November 2025, two landlords sold similarly structured bonds: five-year notes, secured by a data center and its rent, repaid in installments starting around when the buildings are finished. The difference was the tenant.</p>
 <div id="tbl-pairs" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[11,28,10,28,10,13]">
 <figure class="quarto-float quarto-float-tbl figure">
 <div aria-describedby="tbl-pairs-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
@@ -244,7 +244,7 @@ Table&nbsp;1: Spread over Treasuries at issue, for bonds priced eight days apart
 </figcaption>
 </figure>
 </div>
-<p>Put simply: in November, lenders charged a lot more to fund a building rented by CoreWeave than a building whose rent Google would backstop. The difference was almost 3 percentage points of interest, every year. And once the CoreWeave building’s bonds started trading, investors priced them almost exactly like a loan to CoreWeave itself. In their eyes, the building was only as safe as its tenant: if CoreWeave stopped paying rent, the building’s lenders would be in just as much trouble as CoreWeave’s own.</p>
+<p>Put simply: in November, lenders charged a lot more to fund a building rented by CoreWeave than a building whose rent Google would backstop. The difference in spread was almost 3 percentage points, every year. And once the CoreWeave building’s bonds started trading, investors priced them almost exactly like a loan to CoreWeave itself. In their eyes, the building was only as safe as its tenant: if CoreWeave stopped paying rent, the building’s lenders would be in just as much trouble as CoreWeave’s own.</p>
 <p>To be honest, this makes sense. A tenant in bankruptcy can reject leases it no longer wants,<a href="#fn6" class="footnote-ref" id="fnref6" role="doc-noteref"><sup>6</sup></a> and a neocloud with idle capacity might want to walk away from exactly these buildings. Whether a landlord’s lenders are protected from the tenant was an active question the market was trying to answer.</p>
 <p>Now pay attention to the June row of <a href="#tbl-pairs" class="quarto-xref">Table&nbsp;1</a>. The rest of this post is about how the market got from one row to the other.</p>
 </section>
@@ -261,7 +261,7 @@ Figure&nbsp;1: Weekly spread over Treasuries of the CoreWeave-leased building (b
 </figcaption>
 </figure>
 </div>
-<p>The two lines start together and then pull apart. By early December, lenders were already charging the building less than CoreWeave. By late September, the building was paying at least 3.6 percentage points less interest per year than CoreWeave was.</p>
+<p>The two lines start together and then pull apart. By early December, lenders were already charging the building less than CoreWeave. By late September, the building’s bonds yielded at least 3.6 percentage points less than CoreWeave’s.</p>
 <p>But a growing gap alone doesn’t prove much. Maybe the building is just a better asset, and the market noticed slowly. The real question is whether the building’s lenders stopped caring about CoreWeave’s news. So I measured an echo. When CoreWeave has a bad week and its borrowing cost jumps by 1 percentage point, how much does the building’s borrowing cost jump that same week? (I first strip out anything the whole market did that week, so only CoreWeave news counts.)</p>
 <div id="fig-echo" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -273,7 +273,7 @@ Figure&nbsp;2: How much of CoreWeave’s weekly spread change each bond echoes. 
 </figcaption>
 </figure>
 </div>
-<p>Here’s what I found. Before early 2026, when CoreWeave’s borrowing cost jumped by 1 point, the building’s jumped by about half a point. After early 2026, it jumped by only a tenth of a point. Most of the link was gone, and the drop is far too big to be chance.</p>
+<p>Here’s what I found. Before early 2026, when CoreWeave’s borrowing cost jumped by 1 point, the building’s jumped by about half a point. After early 2026, it jumped by only a tenth of a point. Most of the link was gone. The change is large compared with its standard error, but the exact date is not pinned down (see the appendix).</p>
 <p>Two comparisons can help with understanding how big that is. CoreWeave’s own 2032 bonds move about two thirds of a point with its 2030 bonds, which makes sense: they are two loans to the same company. TeraWulf’s bonds, on a building with a different tenant and Google behind the rent,<a href="#fn8" class="footnote-ref" id="fnref8" role="doc-noteref"><sup>8</sup></a> move less than a tenth of a point with CoreWeave, which also makes sense: CoreWeave has nothing to do with them.</p>
 <p>After March 2026, the CoreWeave building behaves like TeraWulf’s. The market went from treating CoreWeave’s building as CoreWeave to treating it as if it belonged to someone else.</p>
 </section>
@@ -292,7 +292,7 @@ Figure&nbsp;3: Same coupon, same maturity year, same tenant at the bottom. Sprea
 </figcaption>
 </figure>
 </div>
-<p>The news that broke in July was about CoreWeave’s competition, CoreWeave’s insiders, CoreWeave’s balance sheet, all of which is factored into the risk a lender to CoreWeave is paid to carry. So, CoreWeave’s lenders reacted, demanding almost 2.7 percentage points more interest. The lenders to the building CoreWeave rents demanded only about a third of a point more. Same bad news, yet very different reactions.</p>
+<p>The news that broke in July was about CoreWeave’s competition, CoreWeave’s insiders, CoreWeave’s balance sheet, all of which is factored into the risk a lender to CoreWeave is paid to carry. So, CoreWeave’s lenders reacted, demanding almost 2.7 percentage points more in spread. The lenders to the building CoreWeave rents demanded only about a third of a point more. Same bad news, yet very different reactions.</p>
 </section>
 <section id="it-wasnt-the-restructuring" class="level2">
 <h2 class="anchored" data-anchor-id="it-wasnt-the-restructuring">It wasn’t the restructuring</h2>
@@ -304,14 +304,14 @@ Figure&nbsp;3: Same coupon, same maturity year, same tenant at the bottom. Sprea
 </section>
 <section id="what-the-change-is-worth" class="level2">
 <h2 class="anchored" data-anchor-id="what-the-change-is-worth">What the change is worth</h2>
-<p>Applied Digital borrowed $2.35 billion against 250 MW of CoreWeave leases, about $9.4 million of debt per megawatt.<a href="#fn15" class="footnote-ref" id="fnref15" role="doc-noteref"><sup>15</sup></a> At the end of September, the building borrowed at least 3.61 percentage points cheaper than CoreWeave. That’s about $339,000 of interest per megawatt, every year, or roughly 18% of the median annual rent from my last post, just from who does the borrowing.</p>
+<p>Applied Digital borrowed $2.35 billion against 250 MW of CoreWeave leases, about $9.4 million of debt per megawatt.<a href="#fn15" class="footnote-ref" id="fnref15" role="doc-noteref"><sup>15</sup></a> At the end of September, the building’s bonds yielded at least 3.61 percentage points less than CoreWeave’s. On that debt, that’s about $339,000 per megawatt per year in implied financing cost, or roughly 18% of the median annual rent from my last post, just from who does the borrowing. It is a gap in market yields, not interest the building actually saved.</p>
 <div id="fig-per-mw" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
 <div aria-describedby="fig-per-mw-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
 <iframe src="fig4_per_mw.html" title="What the gap is worth" width="100%" height="400" style="border:0;" loading="lazy"></iframe>
 </div>
 <figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-per-mw-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
-Figure&nbsp;4: Interest saved per megawatt per year by borrowing as the building rather than as CoreWeave: debt per megawatt ($2.35 billion ÷ 250 MW) times the conservative end of the spread gap, week by week. Below zero, the building paid more. Source: SEC filings, FINRA, U.S. Treasury.
+Figure&nbsp;4: Implied financing cost saved per megawatt per year by borrowing as the building rather than as CoreWeave: debt per megawatt ($2.35 billion ÷ 250 MW) times the conservative end of the spread gap, week by week. Below zero, the building paid more. Source: SEC filings, FINRA, U.S. Treasury.
 </figcaption>
 </figure>
 </div>
@@ -375,13 +375,13 @@ Figure&nbsp;4: Interest saved per megawatt per year by borrowing as the building
 <tr class="odd">
 <td>Applied Digital 6.75% 2031</td>
 <td>Investment-grade hyperscaler lease</td>
-<td>[n]</td>
+<td>3,226</td>
 <td>Mar 2026</td>
 </tr>
 <tr class="even">
 <td>TeraWulf 7.75% 2030</td>
 <td>Fluidstack lease, Google backstop</td>
-<td>[n]</td>
+<td>4,775</td>
 <td>before Nov 2025</td>
 </tr>
 </tbody>
