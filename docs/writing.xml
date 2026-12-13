@@ -10,7 +10,144 @@
 <atom:link href="https://www.aadhavrajesh.com/writing.xml" rel="self" type="application/rss+xml"/>
 <description>Notes on measurement in the economics of AI.</description>
 <generator>quarto-1.10.18</generator>
-<lastBuildDate>Sat, 10 Oct 2026 04:00:00 GMT</lastBuildDate>
+<lastBuildDate>Sun, 13 Dec 2026 05:00:00 GMT</lastBuildDate>
+<item>
+  <title>Home Tamil, School Tamil: Diglossia in the International Tamil Academy Curriculum</title>
+  <dc:creator>Aadhav Rajesh</dc:creator>
+  <link>https://www.aadhavrajesh.com/posts/tamil-diglossia/</link>
+  <description><![CDATA[ 
+
+
+
+
+<p>Tamil-American kids like me say <em>போறேன்</em> at home. But on Sundays, at community language schools across the country, those kids will open their Tamil workbooks, and read <em>போகிறேன்</em>. Growing up, learning formal Tamil was like learning a new language.</p>
+<p>Growing up, I spent my summers in India, going to the movie theater with my aunts, playing cards with my cousins, and helping my grandmother shop for groceries. By all accounts, I was able to speak Tamil with other native Tamil speakers, without issues. However, the one thing I struggled with was watching the news. This is because Tamil newscasters speak in the formal form of Tamil, which is wholly different from the casual, Chennai-dialect I spent my summers around.</p>
+<p>In this post, I discuss the gap between these forms, or what linguists call it diglossia. It shapes how heritage language learners (HLLs) interact with Tamil, and few HLL teachers of Tamil in the United States have heard of it .</p>
+<p>This post is for three groups: the volunteers who teach in community Tamil schools, the parents who enroll their children, and anyone who teaches a heritage language.</p>
+<p>Teachers make choices every week. Which form do I teach? Which form do I mark wrong? How do I correct a student? Second language acquisition (SLA) research has studied each of these choices. I have written this post with the intention that you will learn linguistics concepts, while I describe how we can improve teaching diglossic languages to Tamil HLLs.</p>
+<section id="what-diglossia-means" class="level2">
+<h2 class="anchored" data-anchor-id="what-diglossia-means">What diglossia means</h2>
+<p><strong>Diglossia</strong> is when one community uses two varieties of a language for different jobs: one for writing and formal speech, one for everyday talk (Ferguson, 1959). Tamil is a well-studied case (Britto, 1986). Home Tamil is the everyday variety. School Tamil is the formal one.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Home Tamil (spoken)</th>
+<th>School Tamil (formal)</th>
+<th>Means</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>சொல்றேன்</td>
+<td>சொல்கிறேன்</td>
+<td>I say</td>
+</tr>
+<tr class="even">
+<td>போறேன்</td>
+<td>போகிறேன்</td>
+<td>I am going</td>
+</tr>
+<tr class="odd">
+<td>பசிக்குது</td>
+<td>பசிக்கிறது</td>
+<td>I feel hungry</td>
+</tr>
+<tr class="even">
+<td>போறீங்க</td>
+<td>போகிறீர்கள்</td>
+<td>you (polite) are going</td>
+</tr>
+</tbody>
+</table>
+<p>Every pair above comes from the International Tamil Academy’s own books, the ones I grew up studying.</p>
+<iframe src="figs/verb_pairs.html" width="100%" height="475" style="border:0" loading="lazy" title="verb_pairs">
+</iframe>
+<p>Some other concepts worth clarifying are:</p>
+<ul>
+<li><p><strong>Register:</strong> a way of using language that fits a setting, like a text to a friend versus a cover letter. This is different from diglossic varieties. For example, I use a different register of the casual variety of Tamil when speaking to my grandmother, than when I am joking with my cousins.</p></li>
+<li><p><strong>Heritage learner:</strong> someone raised in a home where a language other than the community language is spoken.</p></li>
+</ul>
+</section>
+<section id="what-the-analysis-of-tamils-diglossia-shows" class="level2">
+<h2 class="anchored" data-anchor-id="what-the-analysis-of-tamils-diglossia-shows">What the analysis of Tamil’s diglossia shows</h2>
+<p>Prasanna and Arora (2024) created a dataset called IruMozhi that holds 499 sentences, each written down in formal Tamil and in spoken Tamil by two speakers.</p>
+<iframe src="figs/pairs.html" width="100%" height="478" style="border:0" loading="lazy" title="pairs">
+</iframe>
+<p>About half of the characters differ between the page and a speaker (median 0.46 for speaker A, 0.51 for speaker B). The two speakers differ from each other much less (median 0.17). So the gap is between the page and speech, not between speakers.</p>
+<iframe src="figs/spread.html" width="100%" height="446" style="border:0" loading="lazy" title="spread">
+</iframe>
+<p>Given how few resources there are to study Tamil, this gap could affect the ability of HLLs to learn the formal form. In fall 2021, US colleges reported 83 Tamil enrollments at 10 colleges. That is 0.24 enrollments per 1,000 home speakers, about 57 times lower than the rate for Spanish (Lusin et al., 2023; U.S. Census Bureau, n.d.).</p>
+<iframe src="figs/colleges.html" width="100%" height="295" style="border:0" loading="lazy" title="colleges">
+</iframe>
+</section>
+<section id="what-the-ita-books-show" class="level2">
+<h2 class="anchored" data-anchor-id="what-the-ita-books-show">What the ITA books show</h2>
+<p>I analyzed 18 PDFs from the International Tamil Academy (ITA, formerly California Tamil Academy), searching 2,088 pages from High School Level 1 to 4 for spoken-style words.</p>
+<iframe src="figs/pages_share.html" width="100%" height="491" style="border:0" loading="lazy" title="pages_share">
+</iframe>
+<p>The most common spoken words are நீங்க (you, polite), எங்க (our), உங்க (your, polite) and நாங்க (we).</p>
+<iframe src="figs/common_words.html" width="100%" height="503" style="border:0" loading="lazy" title="common_words">
+</iframe>
+<p>In IruMozhi, the present-tense ending differs between spoken and formal Tamil in 16 of 17 same-verb pairs for speaker A and 13 of 13 for speaker B. Similarly in ITA’s worksheets I found the formal -கிற- ending, and in its stories I found spoken forms such as சொல்றேன். This is significant because if you are an HLL speaker trying to work backwards and learn formal Tamil through your spoken Tamil, there is no “rule” for how to translate it, since formal Tamil can be spoken in many ways.</p>
+<iframe src="figs/ending_differs.html" width="100%" height="518" style="border:0" loading="lazy" title="ending_differs">
+</iframe>
+<p>The books also contain mixed forms. For example, <em>இருக்கிறீங்க</em> has a formal stem with a spoken ending, so even a student who studies only from the book meets forms that are neither fully formal nor fully spoken.</p>
+<p>I also read the rubric for the Level 2 to 4 Conversation project. As I read it, it rewards error-free speech and correct pronunciation, and it does not say whether spoken forms count as correct. A student who answers the way they speak at home could be marked right or wrong, and the rubric does not say which. I have no data on how teachers actually mark.</p>
+<iframe src="figs/hypotheses.html" width="100%" height="557" style="border:0" loading="lazy" title="hypotheses">
+</iframe>
+</section>
+<section id="what-sla-research-says" class="level2">
+<h2 class="anchored" data-anchor-id="what-sla-research-says">What SLA research says</h2>
+<p>In my class LING 2050, our Attention and Noticing lecture from October 15 covers how learners need to notice a form before they can learn it. A learner who hears போறேன் at home and sees போகிறேன் in a book may never notice they are two versions of one verb. Currently the difference in these forms and similar conjugations for present-tense are never made explicit to HLLs in the ITA curriculum.</p>
+<p>In class, we also read Gass, Behney, and Plonsky (2020, Chapter 13) on interaction and negotiation for meaning. Gass et al.&nbsp;argue that learners build language when they talk with another person and work through a misunderstanding together. A Sunday class where students only copy formal Tamil from the workbook and not presented an opportunity to speak formal Tamil prevents students from understanding these forms. One suggestion I have for implementing this would be to let pairs say the same sentence two ways out loud, once like at home and once like in the book, and tell each other which one they heard.</p>
+<p>We also read Bryfonski and Ma (2020), who compared implicit and explicit feedback. Their study is about Mandarin tones, not Tamil, so I only use it for the question it asks: should a teacher tell a learner plainly what to fix, or just model the right form? In the ITA materials I read, I did not find anything that says whether a spoken form like <em>சொல்றேன்</em> counts as a mistake. As a former student, if I wrote that on a worksheet I could be marked right or wrong with no explanation. Though it is challenging for teachers to enforce, I suggest that if they plan to use formal Tamil in pedagogical materials, they make it clear to students which form is right for speaking and which is right for writing.</p>
+<p>Chapter 14 of Gass et al.&nbsp;(2020) covers classrooms, immersion, and (im)migration. At a community school, the workbook and the teacher give a heritage learner most of the formal Tamil they ever see. Given this, in a similar vein to helping students improve their formal output, the ITA should provide resources like podcasts, news shows, or YouTube channels that use the formal variety of Tamil. Growing up, ITA classes were the only time I was expected to exercise formal Tamil, so I think their influence among HLLs exposure to formal Tamil would be effective.</p>
+<p>I used to be quite nervous about speaking in Tamil and MacIntyre and Wang (2022) write about how anxiety affects language learning, while Anya (2011) writes about how identity and community shape how learners engage. Anya studies Black learners of second languages, not heritage Tamil, so I use it only for the general point. For a heritage learner, Tamil is tied to family, so if a child learns at school that the Tamil they use at home is “wrong,” that could add to anxiety and prevent speech altogether. This is a hypothesis, and I did not test it. However, I did see many students get discouraged by their lack of progress in formal Tamil, and altogether feel they were not proficient at Tamil, even though they were quite adept at the spoken variety.</p>
+<p>Outside of class, I looked for research on Tamil itself and found four sources that connect to what I saw in the ITA books. Renganathan (2008) writes about heritage learners of Tamil, reporting that they often lack formal Tamil, including knowledge of diglossia, and he proposes to build on the informal Tamil they already know. This matches my own experience with the news, where I understood casual Tamil well but not the formal Tamil of the newscasters. Schiffman (n.d.) also describes Tamil as strongly diglossic. He notes that education systems tend to favor the literary variety over the spoken one, which is what the ITA workbooks do in the pages I read. However, where I think they fall short is that, as I mentioned earlier, they write out spoken forms in some of their activities, potentially confusing HLLs.</p>
+<p>Kisselev, Dubinina, and Polinsky (2020) study heritage language teaching more broadly. They argue that form-focused instruction, which means teaching specific forms directly, matters for heritage learners, who often struggle with accuracy. This supports the idea of putting spoken and formal forms side by side. Finally, Tallon (2009) surveyed 413 students of Spanish, 209 heritage and 204 non-heritage, and found that heritage students had lower mean anxiety on all scales. Tallon’s study is about Spanish, not Tamil, so I treat it only as a hint that heritage learners may not be more anxious than other learners. But, I think that Tamil HLLs, if well-resourced, could learn formal Tamil without anxiety.</p>
+</section>
+<section id="example" class="level2">
+<h2 class="anchored" data-anchor-id="example">Example</h2>
+<p>To see the gap for yourself, try the exercise that I would use in a classroom. Take four spoken forms from the school’s books: போறீங்க, இருக்கறேன், இருக்கிறீங்க, and நாங்க போறோம். For each one, write the formal form that you would see in a workbook. If you got one wrong, look at which part you changed: the verb ending, the stem, or the pronoun. The third one is a mix, with a spoken ending on a formal stem, and that is the kind of form that can confuse a learner. A teacher could ask pairs to do this out loud, once in each form, and then compare. This is an idea I came up with after reviewing the existing literature and my own analysis of the ITA curriculum, which nobody has tested in a Tamil classroom yet. Further data on this issue would help us better serve HLLs.</p>
+<iframe src="figs/noticing.html" width="100%" height="425" style="border:0" loading="lazy" title="noticing">
+</iframe>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<p>Anya, U. (2011). Connecting with communities of learners and speakers: Integrative ideals, experiences, and motivations of successful Black second language learners. <em>Foreign Language Annals, 44</em>(3), 441–466.</p>
+<p>Britto, F. (1986). <em>Diglossia: A study of the theory with application to Tamil</em>. Georgetown University Press.</p>
+<p>Bryfonski, L., &amp; Ma, X. (2020). Effects of implicit versus explicit feedback on Mandarin tone acquisition in a SCMC learning environment. <em>Studies in Second Language Acquisition, 42</em>(1), 61–88.</p>
+<p>Ferguson, C. A. (1959). Diglossia. <em>Word, 15</em>(2), 325–340.</p>
+<p>Gass, S. M., Behney, J., &amp; Plonsky, L. (2020). <em>Second language acquisition: An introductory course</em> (5th ed.). Routledge.</p>
+<p>International Tamil Academy (formerly California Tamil Academy). (n.d.). <em>Heritage Student Curriculum Program syllabi, reading materials, and practice worksheets, Levels 1–4</em> [Unpublished course materials].</p>
+<p>Kisselev, O., Dubinina, I., &amp; Polinsky, M. (2020). Form-focused instruction in the heritage language classroom: Toward research-informed heritage language pedagogy. <em>Frontiers in Education, 5</em>, Article 53. https://doi.org/10.3389/feduc.2020.00053</p>
+<p>Lusin, N., Peterson, T., Sulewski, C., &amp; Zafer, R. (2023). <em>Enrollments in languages other than English in United States institutions of higher education, fall 2021</em>. Modern Language Association of America. https://www.mla.org/Resources/Guidelines-and-Data/Reports-and-Professional-Guidelines/Enrollments-in-Languages-Other-Than-English-in-United-States-Institutions-of-Higher-Education</p>
+<p>MacIntyre, P. D., &amp; Wang, L. (2022). Affective differences: Anxiety. In S. Li, P. Hiver, &amp; M. Papi (Eds.), <em>The Routledge handbook of second language acquisition and individual differences</em> (pp.&nbsp;175–189). Routledge.</p>
+<p>Ortega, L. (2019). What is SLA research good for, anyway? In T. Pattison (Ed.), <em>IATEFL 2018 Brighton conference selections</em> (pp.&nbsp;12–21). IATEFL.</p>
+<p>Prasanna, K., &amp; Arora, A. (2024). IruMozhi: Automatically classifying diglossia in Tamil. In K. Duh, H. Gomez, &amp; S. Bethard (Eds.), <em>Findings of the Association for Computational Linguistics: NAACL 2024</em> (pp.&nbsp;3096–3103). Association for Computational Linguistics. https://doi.org/10.18653/v1/2024.findings-naacl.195</p>
+<p>Renganathan, V. (2008). Formalizing the knowledge of heritage language learners: A technology-based approach. <em>South Asia Language Pedagogy and Technology, 1</em>. https://knowledge.uchicago.edu/record/260</p>
+<p>Schiffman, H. F. (n.d.). <em>Tongue-tied in Singapore: A language policy for Tamil?</em> University of Pennsylvania. https://ccat.sas.upenn.edu/~haroldfs/public/tongueti.htm</p>
+<p>Tallon, M. (2009). Foreign language anxiety and heritage students of Spanish: A quantitative study. <em>Foreign Language Annals, 42</em>(1), 112–137.</p>
+<p>U.S. Census Bureau. (n.d.). <em>Language spoken at home by ability to speak English for the population 5 years and over</em> (Table B16001) [Data table]. American Community Survey. https://data.census.gov</p>
+<style>iframe{display:block;border:0;margin:0 0 1.25rem 0}</style>
+<script>
+function fitFrame(f){try{var d=f.contentDocument;var v=[].slice.call(d.querySelectorAll('figure')).filter(function(e){return getComputedStyle(e).display!=='none'})[0];if(v)f.style.height=(Math.ceil(v.getBoundingClientRect().bottom+f.contentWindow.scrollY)+8)+'px';}catch(e){}}
+function fitAll(){document.querySelectorAll('iframe').forEach(fitFrame)}
+document.querySelectorAll('iframe').forEach(function(f){f.addEventListener('load',function(){fitFrame(f);setTimeout(function(){fitFrame(f)},300)})});
+addEventListener('resize',fitAll);addEventListener('load',fitAll);
+</script>
+
+
+</section>
+
+ ]]></description>
+  <category>language</category>
+  <category>Tamil</category>
+  <category>heritage learners</category>
+  <category>SLA</category>
+  <guid>https://www.aadhavrajesh.com/posts/tamil-diglossia/</guid>
+  <pubDate>Sun, 13 Dec 2026 05:00:00 GMT</pubDate>
+</item>
 <item>
   <title>Do exam leaks push young Indian men toward the manosphere?</title>
   <dc:creator>Aadhav Rajesh</dc:creator>
