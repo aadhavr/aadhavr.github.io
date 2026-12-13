@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>Two Kinds of Tamil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&amp;family=Noto+Sans+Tamil:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+/* Layout idea: one 720px reading column, plain white page like the author's blog, figures inline with the text, a small tag above each section that names the class concept it uses. */
+:root{
+  --bg:#ffffff;--ink:#1a1a1a;--ink2:#5c5c5c;--ink3:#7a7a7a;--rule:#e6e6e6;
+  --accent:#41659f;--accent-ink:#2f4f85;--accent-bg:#ebf0f7;--accent-line:#a3b5d3;
+  --hl-bg:#fdf0c8;--hl-ink:#6b4b00;--neutral-bg:#f4f4f4;--tick:#c24f5c;
+  --surface:#ffffff;--border-strong:#cfcfcf;--border-stronger:#a8a8a8;
+  --font:"IBM Plex Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --font-ta:"Noto Sans Tamil","IBM Plex Sans",sans-serif;
+  --text-primary:var(--ink);--text-secondary:var(--ink2);--text-muted:var(--ink3);
+  --border:var(--rule);--surface-1:var(--surface);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--font)}
+main{display:flex;flex-direction:column;align-items:center;gap:72px;padding:48px 20px 72px}
+h1{font-size:40px;line-height:1.15;margin:0 0 14px;font-weight:600;letter-spacing:-.01em;text-wrap:balance}
+h2{font-size:25px;line-height:1.3;margin:0 0 14px;font-weight:600;text-wrap:balance}
+h3{font-size:17px;line-height:1.4;margin:28px 0 8px;font-weight:600}
+p{margin:0 0 16px;max-width:66ch;text-wrap:pretty}
+.dek{font-size:19px;line-height:1.55;color:var(--ink2);max-width:60ch}
+.meta{font-size:14px;color:var(--ink3);margin:0 0 28px}
+section{margin:64px 0 0}
+.tag{display:inline-block;font-size:12px;font-weight:600;letter-spacing:.05em;text-transform:uppercase;color:var(--accent-ink);background:var(--accent-bg);border:1px solid var(--accent-line);border-radius:4px;padding:2px 8px;margin:0 0 12px}
+.hyp{display:inline-block;font-size:12px;font-weight:600;color:var(--hl-ink);background:var(--hl-bg);border-radius:4px;padding:1px 7px;margin-right:6px;vertical-align:1px}
+.ta{font-family:var(--font-ta)}
+.strip{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px;margin:0 0 8px}
+.strip div{background:var(--neutral-bg);border-radius:8px;padding:10px 14px;font-size:14px;line-height:1.5}
+.strip b{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink3);margin-bottom:2px}
+.draft{font-size:14px;color:var(--ink2);border-left:3px solid var(--accent-line);padding:2px 0 2px 12px;margin:20px 0 0}
+figure{margin:0;width:100%;max-width:720px}
+.sub{margin:0 0 18px;font-size:16px;line-height:1.45;font-weight:500;text-wrap:pretty}
+.imp{margin:18px 0 0;font-size:15px;line-height:1.65;color:var(--ink2);max-width:none}
+svg{display:block;max-width:100%;height:auto}
+svg text{font-family:inherit}
+button,select,input{font-family:inherit}
+button{font:inherit;font-size:14px;color:var(--ink);background:var(--surface);border:1px solid var(--border-strong);border-radius:6px;padding:6px 12px;cursor:pointer;min-height:36px}
+button:hover{border-color:var(--border-stronger)}
+button:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+button.on{background:var(--accent-bg);color:var(--accent-ink);border-color:var(--accent-line)}
+.ctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:0 0 12px;font-size:14px;color:var(--ink2)}
+.ctl label{display:flex;align-items:center;gap:6px}
+.card{padding:16px 18px;border:1px solid var(--rule);border-radius:10px;background:var(--surface);font-size:15px;line-height:1.8}
+.d{background:var(--hl-bg);color:var(--hl-ink);border-radius:3px;padding:0 1px}
+.pr{display:grid;grid-template-columns:150px 1fr;gap:10px;align-items:baseline;margin:2px 0}
+.pr .l{color:var(--ink2);font-size:13px}
+.pr .t{font-size:14px;word-break:break-word}
+.pr .tz{font-family:var(--font-ta);font-size:20px;line-height:1.7;word-break:break-word}
+.note{margin:10px 0 0;padding:12px 14px;background:var(--neutral-bg);border-radius:8px;font-size:14px;line-height:1.6}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin:0 0 12px}
+.metrics .m{background:var(--neutral-bg);border-radius:8px;padding:12px 16px}
+.metrics .k{font-size:13px;color:var(--ink2)}
+.metrics .v{font-size:28px;font-weight:600;line-height:1.3}
+.hbox{border:1px solid var(--rule);border-radius:10px;padding:14px 18px;margin:0 0 14px;background:var(--surface)}
+.hbox p{margin:6px 0 0;font-size:15px}
+.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:13px;color:var(--ink2);margin:0 0 6px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.quiz{border:1px solid var(--accent-line);background:var(--accent-bg);border-radius:12px;padding:20px}
+.quiz .big{font-family:var(--font-ta);font-size:34px;line-height:1.4;margin:4px 0}
+.quiz .ans{min-height:92px;margin:10px 0 14px;font-size:15px}
+.tblwrap{overflow-x:auto;margin:0 0 16px}
+table{border-collapse:collapse;width:100%;font-size:14px;line-height:1.5}
+th,td{text-align:left;vertical-align:top;padding:9px 12px;border-bottom:1px solid var(--rule)}
+th{font-weight:600;color:var(--ink2);font-size:13px}
+ul.tight{margin:0 0 16px;padding-left:20px}
+ul.tight li{margin:0 0 6px;max-width:66ch}
+ol.refs{padding-left:20px;font-size:14px;color:var(--ink2)}
+ol.refs li{margin:0 0 8px;max-width:70ch}
+@media (max-width:520px){h1{font-size:32px}.pr{grid-template-columns:1fr;gap:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+<style>figure{display:none} main figure:nth-of-type(8){display:block;margin:0} body{margin:0;padding:8px} main{margin:0;padding:0;max-width:none} html,body{overflow:hidden}</style></head>
+<body>
+<main>
+
+<figure aria-label="Tamil in US colleges">
+  <h2 class="sub">Tamil college enrollments, fall 2021: Modern Language Association survey, against home speakers aged 5 and over in American Community Survey table B16001</h2>
+  <div class="metrics">
+    <div class="m"><div class="k">Tamil enrollments</div><div class="v" style="color:var(--accent)">83</div></div>
+    <div class="m"><div class="k">Colleges that reported any</div><div class="v" style="color:var(--accent)">10</div></div>
+    <div class="m"><div class="k">Per 1,000 home speakers</div><div class="v" style="color:var(--accent)">0.24</div></div>
+    <div class="m"><div class="k">Spanish rate vs. Tamil rate</div><div class="v" style="color:var(--accent)">about 57×</div></div>
+  </div>
+  <p class="imp">The survey counts college courses only. It leaves out community schools, weekend schools and online classes, where many Tamil learners study and where teachers are often volunteers.</p>
+</figure>
+
+<figure aria-label="Tamil sentence pairs">
+  <h2 class="sub">Formal Tamil vs. two speakers' spoken Tamil: character-level edits, three sentence pairs from IruMozhi (499 pairs)</h2>
+  <div class="ctl" id="f1btns" role="group" aria-label="Choose a sentence pair"></div>
+  <div class="card" id="f1card"></div>
+  <p class="imp">Highlighted letters are the differences between the written form and speaker A. Part of the gap may come from how the written form was spelled in Latin letters. English has a small version of the gap ("going to" and "gonna"); in Tamil it reaches many verb endings.</p>
+</figure>
+
+<figure aria-label="Spread of Tamil distances">
+  <h2 class="sub">Share of characters that differ per sentence pair: percentiles 10 to 90, median, and averages with and without vowel letters</h2>
+  <div class="ctl"><label><input type="checkbox" id="f2av"> Show the averages (all letters vs. vowel letters removed)</label></div>
+  <div id="f2"></div>
+  <p class="imp">The orange tick marks the pair chosen above. Removing vowel letters barely moves the averages, so vowel spelling does not explain the gap.</p>
+</figure>
+
+<figure aria-label="Share of Reading pages with a spoken-style word">
+  <h2 class="sub">Reading pages with at least one spoken-style word, by level, in 18 PDFs from California Tamil Academy (now International Tamil Academy), 2,088 pages</h2>
+  <div id="fa"></div>
+  <p class="imp">About 1 in 10 Reading pages at Levels 2 to 4 has at least one spoken-style word. Level 1 has fewer. Lines are 95% percentile bootstrap intervals (B = 2000, resampling pages). No interval is shown for Level 1. The counts include two words that are ordinary written words (அரசாங்க at Level 4 and நடுங்க at Level 3), so the Level 3 and Level 4 shares may be lower by at most one page each. The list of spoken markers is short, so these shares are probably low. Text was read with optical character recognition, and about 1% of pages could not be read.</p>
+</figure>
+
+<figure aria-label="Most common spoken words">
+  <h2 class="sub">The most common spoken-style words on learner pages</h2>
+  <div id="fb"></div>
+  <p class="imp">Most hits are in dialogue. The chart leaves out தாங்க and வாங்க, which can also be ordinary written words. Counts are hits found by the search, so one page can add more than one hit.</p>
+</figure>
+
+<figure aria-label="Written and spoken forms of the same verb">
+  <h2 class="sub">Six verbs found in both forms in the school's own books</h2>
+  <div class="ctl" id="peb" role="group" aria-label="Choose a verb"></div>
+  <div class="card" id="pec"></div>
+  <p class="imp">The grammar worksheets print the formal form of a verb. The stories and syllabi print the spoken form of the same verb. Each form comes from a different page. Highlighted letters show what changes. In the pages I searched, I found no passage that names the difference between the two varieties.</p>
+</figure>
+
+<figure aria-label="Hypotheses">
+  <h2 class="sub">Three hypotheses about where heritage learners may struggle</h2>
+  <div class="hbox"><span class="hyp">Hypothesis 1</span><b>Present tense.</b>
+    <p>The worksheets print the long present-tense marker (-கிற-). The stories print spoken forms such as நடக்குது and சொல்றேன். A learner who says சொல்றேன் at home may meet only சொல்கிறேன் in exercises.</p></div>
+  <div class="hbox"><span class="hyp">Hypothesis 2</span><b>Plural and polite forms.</b>
+    <p>The exercises print formal plural endings (-ஆர்கள், -ஈர்கள்). The stories print spoken forms such as சொல்லுவாங்க and பார்க்கறாங்க. This one has the weakest support, because I found no clean pair of this type in the books.</p></div>
+  <div class="hbox"><span class="hyp">Hypothesis 3</span><b>Marking.</b>
+    <p>As I read it, the rubric for the Level 2 to 4 Conversation project rewards error-free speech and correct pronunciation. It does not say whether spoken forms count as correct.</p></div>
+  <p class="imp">All three are hypotheses. I have no data on learners, so I make no claim about their marks or their anxiety.</p>
+</figure>
+
+<figure aria-label="Share of same-verb pairs where the ending differs">
+  <h2 class="sub">Same-verb pairs where the written and spoken endings differ (IruMozhi, two speakers)</h2>
+  <div class="legend"><span><svg width="14" height="14" aria-hidden="true"><circle cx="7" cy="7" r="5" fill="var(--accent)"/></svg>Speaker A</span><span><svg width="14" height="14" aria-hidden="true"><path d="M7 1 L13 7 L7 13 L1 7 Z" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"/></svg>Speaker B</span></div>
+  <div id="fc"></div>
+  <p class="imp">p̂ is the share of same-verb pairs where the ending differs, with the number of pairs (n). Lines are Wilson 95% intervals, and the axis starts at 0.5. I removed pairs in which the two forms use different verbs, and words that are not verbs, such as nouns that end in -ஆர். The numbers of pairs are small (8 to 23), so the intervals are wide. Two more classes, -ஆர்கள் and -வர்கள், have only 1 or 2 same-verb pairs and are left out. The present-tense rows are the evidence for the first hypothesis below, and the -னர் rows are the only evidence for the second.</p>
+</figure>
+
+<figure aria-label="Noticing exercise">
+  <h2 class="sub">Noticing task: say or write the formal form of a spoken form from the school's books, then check</h2>
+  <div class="quiz" aria-live="polite">
+    <div class="ctl" style="margin:0"><span id="qn"></span></div>
+    <div class="big" id="qs"></div>
+    <div style="font-size:13px;color:var(--ink2)" id="qsrc"></div>
+    <div class="ans" id="qa"></div>
+    <div class="ctl" style="margin:0">
+      <button id="qshow">Show the formal form</button>
+      <button id="qprev" aria-label="Previous card">Previous</button>
+      <button id="qnext" aria-label="Next card">Next</button>
+    </div>
+  </div>
+  <p class="imp">Tap a card to reveal the formal form, then say both forms out loud.</p>
+</figure>
+
+<figure aria-label="References">
+  <h2 class="sub">References</h2>
+  <ol class="refs">
+    <li>Britto, F. (1986). <i>Diglossia: A study of the theory, with application to Tamil.</i> Georgetown University Press.</li>
+    <li>Ferguson, C. A. (1959). Diglossia. <i>Word, 15</i>(2), 325–340.</li>
+    <li>Prasanna, K., &amp; Arora, A. IruMozhi. Dataset of Tamil sentences in written and spoken form.</li>
+    <li>Schmidt, R. W. (1990). The role of consciousness in second language learning. <i>Applied Linguistics, 11</i>(2), 129–158.</li>
+    <li>Tallon, M. (2009). Foreign language anxiety and heritage students of Spanish. <i>Foreign Language Annals, 42</i>(1).</li>
+    <li>Modern Language Association. Enrollments in languages other than English in US institutions of higher education, fall 2021. U.S. Census Bureau, American Community Survey, table B16001.</li>
+    <li>School materials: California Tamil Academy (International Tamil Academy), HSCP syllabi, handbooks and practice worksheets, Levels 1 to 4.</li>
+  </ol>
+</figure>
+
+</main>
+
+<script>
+const $=id=>document.getElementById(id);
+const BL="var(--accent)",OR="var(--tick)";
+
+/* ---------- Figures 1 and 2: IruMozhi sentence explorer and spread ---------- */
+const PR=[
+{lab:"Close (10th percentile)",ta:"இதனைக் கண்டுபிடித்தவர் ஆர்க்கிமிடீஸ்.",dist:.2895,ed:11,en:"The man who invented this was Archimedes.",w:"idha[na]i[k] kandu[bi]di[t]havar a[a]rkkimid[e][e]s[.]",a:"idhai kandu[pu]di[c]havar[u] arkkimid[i]s",b:"idha kandupudichavaru arkkimidis"},
+{lab:"Typical (median)",ta:"எதிரணிக்கு செல்லும் வீரர் மாட்டைப்போல் கருதப்படுவார்.",dist:.4643,ed:26,en:"The player who goes to the opponent will be considered like a cow.",w:"e[d]hiranikku [chel][lum] veerar ma[att]a[ippol] [k]a[rud]hap[p]aduvaar[.]",a:"e[t]hiranikku [pora] veerar[u] ma[dum]a[a][dhiri] [n]a[dat]h[th]apaduvaar[u]",b:"ethiranikku pora veeraru madumaadhiri nadaththuvaanga"},
+{lab:"Far (90th percentile)",ta:"அங்கு இவர் ஆற்றிய விரிவுரைகள் புகழ்மிக்கவை.",dist:.6304,ed:29,en:"His lectures there are famous.",w:"ang[u] [i]var [aatriy][a] [viriv]uraiga[l] pu[g]a[zhm]i[k][k]a[v]a[i.]",a:"ang[e] [a]var[u] [pesune] urai[n]ga p[er]u[m]ai[y]a[n]a[d][hu]",b:"ange avaru pesune urainga perumaiyanadhu"}];
+const RW=[["Written vs. speaker A",.289,.368,.464,.547,.630,1,.458,.464],["Written vs. speaker B",.333,.416,.510,.594,.675,1,.503,.506],["Speaker A vs. speaker B",0,.067,.174,.279,.404,0,.191,.183]];
+let sel1=1;
+const mk=s=>s.replace(/\[([^\]]*)\]/g,'<span class="d">$1</span>');
+function prow(l,t){return '<div class="pr"><span class="l">'+l+'</span><span class="t">'+t+'</span></div>';}
+function f1(){
+ $("f1btns").innerHTML=PR.map((p,i)=>'<button class="'+(i===sel1?'on':'')+'" data-i="'+i+'">'+p.lab+'</button>').join("");
+ const p=PR[sel1];
+ let h='<div style="font-size:15px;color:var(--ink2);margin:0 0 6px;font-style:italic">'+p.en+'</div>'+'<div class="pr"><span class="l">Written (Tamil script)</span><span class="tz">'+p.ta+'</span></div>'+prow("Written (Latin letters)",mk(p.w))+prow("Speaker A",mk(p.a))+prow("Speaker B",p.b);
+ h+='<div style="margin:8px 0 0;font-size:13px;color:var(--ink2)">Written vs. speaker A: '+p.ed+' edits, distance '+p.dist.toFixed(2)+'.';
+ if(p.a.replace(/[\[\]]/g,"")===p.b)h+=' Both speakers wrote the same spoken form. Only the written form differs.';
+ h+='</div>';
+ $("f1card").innerHTML=h;
+}
+$("f1btns").addEventListener("click",e=>{const b=e.target.closest("button");if(b){sel1=+b.dataset.i;f1();f2();}});
+function f2(){
+ const av=$("f2av").checked,W=680,L=170,R=24,T=22,RH=60,H=T+3*RH+52,x=v=>L+v/0.8*(W-L-R);
+ let s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Spread of per-sentence Tamil distance">';
+ [0,0.2,0.4,0.6,0.8].forEach(t=>{const xx=x(t);s+='<line x1="'+xx+'" x2="'+xx+'" y1="'+T+'" y2="'+(T+3*RH)+'" stroke="'+(t===0?'var(--border-stronger)':'var(--border)')+'"/><text x="'+xx+'" y="'+(T+3*RH+16)+'" text-anchor="middle" font-size="12" fill="var(--text-muted)">'+t.toFixed(1)+'</text>';});
+ RW.forEach((r,i)=>{
+  const y=T+i*RH+RH/2-4,c=r[6]?BL:"var(--text-muted)";
+  s+='<text x="'+(L-10)+'" y="'+(y+4)+'" text-anchor="end" font-size="13" fill="var(--text-primary)">'+r[0]+'</text>';
+  s+='<line x1="'+x(r[1])+'" x2="'+x(r[5])+'" y1="'+y+'" y2="'+y+'" stroke="'+c+'" stroke-width="2" stroke-linecap="round"><title>10th to 90th percentile: '+r[1].toFixed(2)+' to '+r[5].toFixed(2)+'</title></line>';
+  s+='<rect x="'+x(r[2])+'" y="'+(y-9)+'" width="'+(x(r[4])-x(r[2]))+'" height="18" rx="4" fill="'+c+'"><title>Middle half: '+r[2].toFixed(2)+' to '+r[4].toFixed(2)+'</title></rect>';
+  s+='<circle cx="'+x(r[3])+'" cy="'+y+'" r="5" fill="var(--surface-1)" stroke="var(--text-primary)" stroke-width="2"><title>Median: '+r[3].toFixed(2)+'</title></circle>';
+  s+='<text x="'+x(r[3])+'" y="'+(y-15)+'" text-anchor="middle" font-size="12" font-weight="600" fill="var(--text-primary)">'+r[3].toFixed(2)+'</text>';
+  if(av){const ya=y+20;s+='<circle cx="'+x(r[7])+'" cy="'+ya+'" r="4" fill="'+c+'"><title>Average, all letters: '+r[7].toFixed(3)+'</title></circle>';const d=x(r[8]);s+='<path d="M'+d+' '+(ya-6)+' L'+(d+6)+' '+ya+' L'+d+' '+(ya+6)+' L'+(d-6)+' '+ya+' Z" fill="none" stroke="var(--text-primary)" stroke-width="1.5"><title>Average, vowel letters removed: '+r[8].toFixed(3)+'</title></path>';}
+  if(i===0){const xx=x(PR[sel1].dist);s+='<line x1="'+xx+'" x2="'+xx+'" y1="'+(y-15)+'" y2="'+(y+15)+'" stroke="'+OR+'" stroke-width="3" stroke-linecap="round"><title>Selected pair: '+PR[sel1].dist.toFixed(2)+'</title></line>';}
+ });
+ if(av)s+='<text x="'+(W-R)+'" y="'+(T+3*RH+34)+'" text-anchor="end" font-size="12" fill="var(--text-secondary)">Dot: average, all letters. Diamond: average, vowel letters removed.</text>';
+ s+='<text x="'+(L+(W-L-R)/2)+'" y="'+(H-4)+'" text-anchor="middle" font-size="12" fill="var(--text-secondary)">Share of characters that differ (499 pairs; written form in Latin letters)</text></svg>';
+ $("f2").innerHTML=s;
+}
+$("f2av").addEventListener("change",f2);
+
+/* ---------- Figure A: Reading pages with a spoken-style word ---------- */
+(function(){
+ const D=[["Level 1",2.5,null,null],["Level 2",9.6,4.4,14.9],["Level 3",14.5,8.9,21.0],["Level 4",9.2,4.6,14.6]];
+ const W=680,L=70,R=70,T=10,RH=46,H=T+D.length*RH+40,x=v=>L+v/25*(W-L-R);
+ let s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Share of Reading pages with a spoken-style word, by level">';
+ [0,5,10,15,20,25].forEach(t=>{const xx=x(t);s+='<line x1="'+xx+'" x2="'+xx+'" y1="'+T+'" y2="'+(T+D.length*RH)+'" stroke="'+(t===0?'var(--border-stronger)':'var(--border)')+'"/><text x="'+xx+'" y="'+(T+D.length*RH+16)+'" text-anchor="middle" font-size="12" fill="var(--text-muted)">'+t+'%</text>';});
+ D.forEach((r,i)=>{
+  const y=T+i*RH+RH/2,xe=x(r[1]);
+  s+='<text x="'+(L-10)+'" y="'+(y+4)+'" text-anchor="end" font-size="13" fill="var(--text-primary)" font-weight="600">'+r[0]+'</text>';
+  s+='<path d="M'+x(0)+' '+(y-10)+' H'+(xe-4)+' a4 4 0 0 1 4 4 V'+(y+6)+' a4 4 0 0 1 -4 4 H'+x(0)+' Z" fill="var(--accent)" fill-opacity="'+(r[2]===null?0.55:1)+'"><title>'+r[0]+': '+r[1].toFixed(1)+'% of Reading pages'+(r[2]===null?'':' (95% interval '+r[2].toFixed(1)+' to '+r[3].toFixed(1)+')')+'</title></path>';
+  let lx=xe+10;
+  if(r[2]!==null){
+   s+='<line x1="'+x(r[2])+'" x2="'+x(r[3])+'" y1="'+y+'" y2="'+y+'" stroke="var(--text-primary)" stroke-width="2"/><line x1="'+x(r[2])+'" x2="'+x(r[2])+'" y1="'+(y-6)+'" y2="'+(y+6)+'" stroke="var(--text-primary)" stroke-width="2"/><line x1="'+x(r[3])+'" x2="'+x(r[3])+'" y1="'+(y-6)+'" y2="'+(y+6)+'" stroke="var(--text-primary)" stroke-width="2"/>';
+   lx=x(r[3])+10;
+  }
+  s+='<text x="'+lx+'" y="'+(y+4)+'" font-size="13" font-weight="600" fill="var(--text-primary)">'+r[1].toFixed(1)+'%</text>';
+ });
+ s+='<text x="'+(L+(W-L-R)/2)+'" y="'+(H-4)+'" text-anchor="middle" font-size="12" fill="var(--text-secondary)">Share of Reading pages with at least one spoken-style word</text></svg>';
+ $("fa").innerHTML=s;
+})();
+
+/* ---------- Figure B: most common spoken-style words ---------- */
+(function(){
+ const D=[["நீங்க","you (polite)",15],["எங்க","our / where",11],["உங்க","your",6],["நாங்க","we",6],["கொடுங்க","give (polite)",4],["நடக்குது","is happening",4],["பாருங்க","look (polite)",3],["பேரு","name",3]];
+ const W=680,L=150,R=50,T=8,RH=40,H=T+D.length*RH+40,x=v=>L+v/16*(W-L-R);
+ let s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Most common spoken-style words on learner pages">';
+ [0,4,8,12,16].forEach(t=>{const xx=x(t);s+='<line x1="'+xx+'" x2="'+xx+'" y1="'+T+'" y2="'+(T+D.length*RH)+'" stroke="'+(t===0?'var(--border-stronger)':'var(--border)')+'"/><text x="'+xx+'" y="'+(T+D.length*RH+16)+'" text-anchor="middle" font-size="12" fill="var(--text-muted)">'+t+'</text>';});
+ D.forEach((r,i)=>{
+  const y=T+i*RH+RH/2,xe=x(r[2]);
+  s+='<text x="'+(L-10)+'" y="'+(y-1)+'" text-anchor="end" font-size="16" fill="var(--text-primary)" style="font-family:var(--font-ta)">'+r[0]+'</text><text x="'+(L-10)+'" y="'+(y+13)+'" text-anchor="end" font-size="11" fill="var(--text-muted)">'+r[1]+'</text>';
+  s+='<path d="M'+x(0)+' '+(y-10)+' H'+(xe-4)+' a4 4 0 0 1 4 4 V'+(y+6)+' a4 4 0 0 1 -4 4 H'+x(0)+' Z" fill="var(--accent)"><title>'+r[0]+': '+r[2]+' hits</title></path>';
+  s+='<text x="'+(xe+10)+'" y="'+(y+4)+'" font-size="13" font-weight="600" fill="var(--text-primary)">'+r[2]+'</text>';
+ });
+ s+='<text x="'+(L+(W-L-R)/2)+'" y="'+(H-4)+'" text-anchor="middle" font-size="12" fill="var(--text-secondary)">Hits on learner pages, all levels</text></svg>';
+ $("fb").innerHTML=s;
+})();
+
+/* ---------- Figure C: same-verb pairs where the ending differs ---------- */
+(function(){
+ const D=[["Present tense (-கிற-)","A",16,17,.730,.990],["","B",13,13,.772,1],["Plural (-னர்)","A",9,9,.701,1],["","B",8,8,.676,1],["Polite he/she (-ஆர்)","A",18,23,.581,.903],["","B",21,21,.845,1]];
+ const W=680,L=170,R=150,T=10,RH=34,H=T+D.length*RH+44,x=v=>L+(v-0.5)/0.5*(W-L-R);
+ let s='<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="Share of same-verb pairs where the ending differs, with Wilson intervals">';
+ [0.5,0.6,0.7,0.8,0.9,1.0].forEach(t=>{const xx=x(t);s+='<line x1="'+xx+'" x2="'+xx+'" y1="'+T+'" y2="'+(T+D.length*RH)+'" stroke="var(--border)"/><text x="'+xx+'" y="'+(T+D.length*RH+16)+'" text-anchor="middle" font-size="12" fill="var(--text-muted)">'+t.toFixed(1)+'</text>';});
+ [2,4].forEach(k=>{const yy=T+k*RH;s+='<line x1="12" x2="'+(W-R+140)+'" y1="'+yy+'" y2="'+yy+'" stroke="var(--border-strong)" stroke-dasharray="3 4"/>';});
+ D.forEach((r,i)=>{
+  const y=T+i*RH+RH/2,p=r[2]/r[3];
+  if(r[0])s+='<text x="'+(L-12)+'" y="'+(y+18)+'" text-anchor="end" font-size="13" font-weight="600" fill="var(--text-primary)" style="font-family:var(--font-ta),var(--font)">'+r[0]+'</text>';
+  s+='<line x1="'+x(r[4])+'" x2="'+x(r[5])+'" y1="'+y+'" y2="'+y+'" stroke="var(--accent)" stroke-width="2" stroke-linecap="round"><title>Wilson 95% interval: '+r[4].toFixed(3)+' to '+r[5].toFixed(3)+'</title></line>';
+  if(r[1]==="A")s+='<circle cx="'+x(p)+'" cy="'+y+'" r="6" fill="var(--accent)" stroke="var(--surface)" stroke-width="2"><title>Speaker A: '+r[2]+' of '+r[3]+' = '+p.toFixed(3)+'</title></circle>';
+  else{const d=x(p);s+='<path d="M'+d+' '+(y-7)+' L'+(d+7)+' '+y+' L'+d+' '+(y+7)+' L'+(d-7)+' '+y+' Z" fill="var(--surface)" stroke="var(--accent)" stroke-width="2"><title>Speaker B: '+r[2]+' of '+r[3]+' = '+p.toFixed(3)+'</title></path>';}
+  s+='<text x="'+(W-R+14)+'" y="'+(y+4)+'" font-size="13" fill="var(--text-primary)">p̂ = '+p.toFixed(2)+' (n = '+r[3]+')</text>';
+ });
+ s+='<text x="'+(L+(W-L-R)/2)+'" y="'+(H-4)+'" text-anchor="middle" font-size="12" fill="var(--text-secondary)">Share of same-verb pairs where the ending differs (axis starts at 0.5)</text></svg>';
+ $("fc").innerHTML=s;
+})();
+
+/* ---------- Pair explorer and noticing exercise ---------- */
+const P=[
+{w:"சொல்[கி]றேன்",s:"சொல்றேன்",en:"I say",ch:"Present tense, “I”: -கிறேன் becomes -றேன்.",ss:"Level 2 Reading handbook, p. 109",ws:"Practice worksheets 2019, p. 292"},
+{w:"போ[கி]றேன்",s:"போறேன்",en:"I am going",ch:"Present tense, “I”: -கிறேன் becomes -றேன்.",ss:"Level 3 Reading syllabus, p. 88",ws:"Practice worksheets 2019, p. 332"},
+{w:"இருக்[கி]றேன்",s:"இருக்[க]றேன்",en:"I am, I stay",ch:"Present tense, “I”: -கிறேன் becomes -கறேன். Only the vowel after க changes.",ss:"Level 4 Reading syllabus, p. 42",ws:"Level 3 Reading syllabus, p. 9"},
+{w:"பசிக்[கிறது]",s:"பசிக்[குது]",en:"(I) feel hungry",ch:"Present tense, “it”: -கிறது becomes -குது.",ss:"Level 3 Reading syllabus, p. 52",ws:"Practice worksheets 2019, p. 288"},
+{w:"போ[கிறீர்கள்]",s:"போ[றீங்க]",en:"you (polite or plural) are going",ch:"Present tense, “you” (polite or plural): -கிறீர்கள் becomes -றீங்க.",ss:"Level 3 Reading syllabus, p. 117",ws:"Level 4 Reading syllabus, p. 107"},
+{w:"இருக்கிறீ[ர்கள்]",s:"இருக்கிறீ[ங்க]",en:"you (polite or plural) are",ch:"A hybrid. The formal present marker stays, but the plural ending is spoken: -ர்கள் becomes -ங்க.",ss:"Level 1 Conversation syllabus, p. 15",ws:"Level 4 Reading syllabus, p. 122"}];
+const plain=t=>t.replace(/[\[\]]/g,"");
+let sp=0;
+function pe(){
+ $("peb").innerHTML=P.map((p,i)=>'<button class="ta '+(i===sp?'on':'')+'" data-i="'+i+'">'+plain(p.s)+'</button>').join("");
+ const p=P[sp];
+ $("pec").innerHTML='<div style="font-size:15px;color:var(--ink2);margin:0 0 6px;font-style:italic">'+p.en+'</div>'
+  +'<div class="pr"><span class="l">Spoken form</span><span class="tz">'+mk(p.s)+'</span></div>'
+  +'<div class="pr"><span class="l"></span><span class="t" style="color:var(--ink2);font-size:13px">'+p.ss+'</span></div>'
+  +'<div class="pr"><span class="l">Formal form</span><span class="tz">'+mk(p.w)+'</span></div>'
+  +'<div class="pr"><span class="l"></span><span class="t" style="color:var(--ink2);font-size:13px">'+p.ws+'</span></div>'
+  +'<div class="note">'+p.ch+'</div>';
+}
+$("peb").addEventListener("click",e=>{const b=e.target.closest("button");if(b){sp=+b.dataset.i;pe();}});
+
+let qi=0,qsh=false;
+function qz(){
+ const p=P[qi];
+ $("qn").textContent="Card "+(qi+1)+" of "+P.length;
+ $("qs").textContent=plain(p.s);
+ $("qsrc").textContent="Spoken form from the "+p.ss+". It means: "+p.en+".";
+ $("qa").innerHTML=qsh?('<div class="pr"><span class="l">Formal form</span><span class="tz">'+mk(p.w)+'</span></div><div class="note" style="margin-top:6px">'+p.ch+' Now say when you would use each one.</div>'):'<span style="color:var(--ink2)">Think of the formal form, then press the button.</span>';
+ $("qshow").textContent=qsh?"Hide the formal form":"Show the formal form";
+}
+$("qshow").addEventListener("click",()=>{qsh=!qsh;qz();});
+$("qprev").addEventListener("click",()=>{qi=(qi+P.length-1)%P.length;qsh=false;qz();});
+$("qnext").addEventListener("click",()=>{qi=(qi+1)%P.length;qsh=false;qz();});
+
+f1();f2();pe();qz();
+</script>
+<script>(function(){function f(){try{var fe=window.frameElement;if(!fe)return;var v=[].slice.call(document.querySelectorAll('figure')).filter(function(e){return getComputedStyle(e).display!=='none'})[0];if(!v)return;fe.style.height=(Math.ceil(v.getBoundingClientRect().bottom+window.scrollY)+16)+'px';}catch(e){}}
+addEventListener('load',f);addEventListener('resize',f);document.addEventListener('click',function(){setTimeout(f,60)});if(window.ResizeObserver)new ResizeObserver(f).observe(document.body);setTimeout(f,300);})();</script></body>
+</html>
