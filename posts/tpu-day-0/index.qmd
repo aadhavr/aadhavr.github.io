@@ -1,0 +1,165 @@
+---
+title: "TPU's day-0 list is Google's pick list"
+subtitle: "Two months after TorchTPU, Google can fund TPU support for 80% of open-model tokens, but external clouds still wait in Google's queue."
+author: "Aadhav Rajesh"
+date: "2026-12-26"
+categories: [AI, chips]
+tbl-cap-location: bottom
+fig-cap-location: bottom
+resources:
+  - "fig1_baseline_authorship.html"
+  - "fig2_tpu_commits_181.html"
+  - "fig3_post_torchtpu_lag.html"
+  - "fig4_coverage_index.html"
+code-links:
+  - text: Live tracker & data
+    icon: github
+    href: https://github.com/aadhavr/tpu-support-tracker
+---
+
+In September 2026, SemiAnalysis predicted vLLM and SGLang maintainers would begin adding Google TPUs to their list of day-0 model support once TorchTPU matures.[^semi] Shortly after, on October 20, 2026, Google open-sourced TorchTPU alongside dedicated `vllm-torchtpu` and `sglang-torchtpu` repositories.[^launch]
+
+When a lab drops a new open-weight model, Nvidia does not have to write the port itself. Instead, the labs and inference teams do the porting themselves on day 0. Now, as Google Cloud and neoclouds try to sell TPUs to external customers, will TorchTPU buy an ecosystem where maintainers add TPU by default, or will external clouds remain stuck waiting on Google's porting queue?
+
+About two months out, my analysis of commit logs of these ports points squarely to Google writing the ports itself. Before we dive into the data, it's worth noting this isn't investment advice, just my read on the data.
+
+```{=html}
+<style>.tldr-box p:last-child{margin-bottom:0;}</style>
+```
+
+::: {.tldr-box style="background:#eceef2;border:1px solid #d5dbe3;border-radius:12px;padding:16px 20px;margin:1.25rem 0;"}
+**TLDR:** Two months after TorchTPU, Google still writes ≥ 61% of commits for TPU ports, covering ~80% of open-model tokens. Neoclouds and external clouds selling TPU inference are left waiting for Google to offer support whenever a new open model takes off. I built a [live tracker](https://www.aadhavrajesh.com/tpu-support-tracker/) to monitor when that changes.
+:::
+
+## Who actually writes day-0 support
+
+::: {#fig-baseline-authorship}
+
+```{=html}
+<iframe src="fig1_baseline_authorship.html" title="Baseline CUDA vs TPU authorship" width="100%" height="360" style="border:0;"></iframe>
+```
+
+First upstream PR author for 13 new releases (Apr 2025 to Sep 2026). Hover for models.
+
+:::
+
+Before TorchTPU launched, I verified the first upstream PR for 13 new open-weight releases from April 2025 through September 2026.[^baseline] On CUDA, 5 of the 13 merged before weights were even public, and zero had an attributable Nvidia author.[^cuda-auth] On TPU, every non-Google release lagged CUDA by more than 30 days (median 101.2 days), while Google's own Gemma 4 landed in roughly one day.[^tpu-lag][^gemma][^tpu-auth]
+
+**TorchTPU did not change who actually provides TPU support.** Across 181 upstream TPU model-support commits merged between October 20 and November 27 in `vllm-torchtpu`, `sglang-torchtpu`, `tpu-inference`, and `sglang-jax`, Google engineers wrote at least 60.8% (110 commits), while Inferact, RadixArk, and model labs combined accounted for 2 attributable commits (1.1%).[^commits181][^radixark]
+
+::: {#fig-commits-181}
+
+```{=html}
+<iframe src="fig2_tpu_commits_181.html" title="Post-TorchTPU 181 model commits" width="100%" height="340" style="border:0;"></iframe>
+```
+
+Author share of 181 post-TorchTPU model commits (Oct 20 to Nov 27, 2026).
+
+:::
+
+Even the only post-TorchTPU new architecture to reach TPU within two weeks of CUDA, Amazon's Ergo (10.8 days after CUDA), was written by a Google engineer.[^ergo] The one non-Google port, Inkling-2-Small, came from a CMU contributor 20 days after CUDA.
+
+## Google's pick list for TPU support works, until a new architecture breaks out
+
+On this blog, we've built a habit of not taking model counts at face value, and instead looking at token volume. So rather than worrying if minor Hugging Face uploads have TPU support, let's look at whether TPUs serve the top 4 or 5 open models that drive real token volume.
+
+Since October 20, only 1 of 7 non-Google new architectures reached upstream TPU support within 14 days of CUDA (3 of 9 if you count reused-architecture follow-ups Kimi K3.1 and Qwen4, authors unattributed). Mistral 5 and Zhipu's GLM-5.4 have yet to receive TPU model PRs.[^screen][^reused]
+
+::: {#fig-post-torchtpu-lag}
+
+```{=html}
+<iframe src="fig3_post_torchtpu_lag.html" title="Post-TorchTPU non-Google releases" width="100%" height="410" style="border:0;"></iframe>
+```
+
+Days from CUDA merge to first TPU merge since Oct 20, 2026. Hover for PRs.
+
+:::
+
+In SemiAnalysis's November 5 post, they report day-0 TPU support for Kimi K3.1 and Meta's Muse Spark Open.[^nov5] But after a closer look, Kimi K3.1 reuses K3's architecture, so it is not a new architecture port, and Muse Spark Open was a launch model in the SGLang-TorchTPU repo that Google co-built. Both leaned on previous work, and did not provide TPU support from scratch.
+
+Looked at by demand, however, Google's pick list works surprisingly well.[^coverage]
+
+::: {#fig-coverage-index}
+
+```{=html}
+<iframe src="fig4_coverage_index.html" title="OpenRouter demand-weighted coverage index" width="100%" height="460" style="border:0;"></iframe>
+```
+
+Top-20 OpenRouter open-model token coverage, Oct 2025 to Nov 2026 (13-week gap uninterpolated).
+
+:::
+
+Google can buy roughly 80% open-model token coverage by targeting the largest releases (DeepSeek, Qwen, Kimi, Meta's Muse Spark). However, this approach does not protect them against architecture churn. When Tencent's Hy4-flash surged from 5.1% to 18.7% of mapped OpenRouter open-model demand between the Nov 21 and Nov 24 snapshots, both TPU and Ascend coverage dropped by 10 to 13 percentage points. If you're an inference provider deciding between GPUs and TPUs, Google's pick list approach means every new MoE or attention twist means waiting for Google's internal prioritization queue.
+
+## Who this affects
+
+The largest TPU buyers, Anthropic first, port their own models, so the delay in TPU support does not really affect them. The exposed buyers are neoclouds and clouds like OCI that want to sell other labs' open-weight tokens on TPUs. For these buyers, TPU support is now high, but is sustained by Google engineering; on CUDA, the labs and engine teams do it without Nvidia.
+
+The porting budget itself is trivial for Google. The real risk for a TPU neocloud is timing and control: it cannot serve a breakout new architecture until Google decides to prioritize it, whereas on CUDA it never has to wait.
+
+## Here's how you can test what I'm saying
+
+Sixty-five days is too short a window to declare TorchTPU's ecosystem permanently Google-bound. Mature compiler and serving stacks take a while to attract organic third-party maintainers, and the SGLang-TorchTPU launch post itself set Q1 2027 as its target for day-0 support.
+
+So, I built a live tracker ([aadhavrajesh.com/tpu-support-tracker](https://www.aadhavrajesh.com/tpu-support-tracker/)) that monitors Hugging Face for new open-weight architectures (`>= 10 GB`) and scans upstream vLLM, SGLang, and TorchTPU repositories daily. Every candidate PR is logged with commit-author evidence and verified by hand. Starting from publication day, my forward call is simple: of the next five non-Google new-architecture releases, at most two will receive upstream TPU support within 14 days of CUDA. If three or more arrive within 14 days, I'm wrong on timing; if non-Google maintainers write those ports, SemiAnalysis is right on who does the work.
+
+::: {#fig-live-tracker}
+
+```{=html}
+<iframe src="https://www.aadhavrajesh.com/tpu-support-tracker/embed.html?view=scorecard" title="Live TPU support scorecard" width="100%" height="610" style="border:0;"></iframe>
+```
+
+Live scorecard of non-Google new-architecture releases (>= 10 GB).
+
+:::
+
+If TorchTPU crosses that tipping point in 2027, the tracker will show it publicly. Until then, TPU day-0 support runs on Google's schedule.
+
+```{=html}
+<details style="margin-top: 2rem; border-top: 1px solid #cbd5e1; padding-top: 0.75rem;">
+<summary style="cursor: pointer; font-size: 1.15rem; font-weight: 600; color: #334155;">Appendix</summary>
+```
+
+### Definitions
+
+`T0` is the later of Hugging Face repo creation and first weight commit. Support time is the earlier of merge to `main` or the first tagged release containing the enabling commit. Relative gap is `platform gap - CUDA gap`, so `T0` measurement errors cancel. Docker images, vendor forks, and unmerged PRs are excluded from upstream `main` counts.
+
+### Alternative scorecard views
+
+As of December 24, 2026:
+
+| View | Scope | Within 14d of CUDA | Pending |
+|------|-------|--------------------|---------|
+| Post-TorchTPU (`T0 >= Oct 20`) | New architectures only | 1 of 7 (Ergo) | Mistral 5, GLM-5.4 |
+| Post-TorchTPU + reused follow-ups | Adds Kimi K3.1, Qwen4 | 3 of 9 | Mistral 5, GLM-5.4 |
+| Since SemiAnalysis Sept prediction | New architectures only | 2 of 12 (Muse Spark, Ergo) | Mistral 5, GLM-5.4 |
+
+: Alternative scorecard counts under broader inclusion rules. {#tbl-scorecard-views tbl-colwidths="[30,28,24,18]"}
+
+### Docker images and cookbook recipes
+
+Vendor containers and cookbook recipes sometimes land ahead of upstream `main`. Inkling-2-Small had a TPU7x Docker image before [`sglang-torchtpu#2674`](https://github.com/sgl-project/sglang-torchtpu/pull/2674) merged on Dec 8 (+20.1 days after CUDA, CMU contributor); GLM-5.4 appeared in a day-0 cookbook PR ([`sglang#60943`](https://github.com/sgl-project/sglang/pull/60943)) on Dec 23 while model PRs remained open.[^docker] Bespoke recipes let early testers run a model, but they are vendor hand-holding that breaks across upgrades. Upstream `main` integration is what compounds.
+
+### Limits
+
+Sample sizes are small (`n = 13` baseline, `n = 7` post-TorchTPU decided), so medians and hit rates are descriptive. AMD/ROCm is excluded because shared HIP code biases first platform-specific PR dates upward. All findings apply only to public open-weight serving stacks and do not measure in-house hyperscaler TPU workloads.
+
+```{=html}
+</details>
+```
+
+[^semi]: SemiAnalysis, ["TPU Inference Externalization Full Steam Ahead"](https://newsletter.semianalysis.com/p/tpu-inferencex-full-steam) (Sept 2026), predicted vLLM/SGLang maintainers (Inferact, RadixArk) would add TPU to day-0 support once TorchTPU stabilized. See also their Ironwood TCO piece, ["TPUv7: Google Takes a Swing at the King"](https://newsletter.semianalysis.com/p/tpuv7-google-takes-a-swing-at-the).
+[^launch]: Both Oct 20 launch posts framed day-0 as a future goal. [SGLang-TorchTPU](https://lmsys.org/blog/2026-10-20-sglang-torchtpu/): *"From Q1 2027, our goal is Day 0 TPU support for new open models."* [vLLM TorchTPU](https://vllm.ai/blog/2026-10-20-vllm-torchtpu): *"We want new open models from the major families ... to run on TPU on the day they're released."*
+[^baseline]: Frozen Nov 5 baseline (13 releases): DeepSeek V4/V4.1, Qwen 3/3.5, Kimi K2.5/K3, GLM 4.5/5, MiniMax M2/M3, gpt-oss, Gemma 4, Mistral Large 3. "New architecture" = unseen config.json architectures class in vLLM/SGLang. T0 = max(HF repo creation, first weight commit), except Kimi K2.5 (2026-01-27T06:31:35Z public announcement; weights committed privately Jan 1).
+[^cuda-auth]: Zero Nvidia authors doesn't mean Nvidia spends nothing on vLLM/SGLang, only that Nvidia engineers didn't author these 12 attributable PRs. The 7 engine-team PRs: 5 Inferact, 1 mixed Inferact + Sun Yat-sen Univ. (MiniMax M3), 1 RadixArk (gpt-oss). Inferact = vLLM maintainers; RadixArk = SGLang team.
+[^tpu-lag]: First platform-specific PR is an upper bound on when a model could run via shared code. Baseline TPU lag has no robust downward trend once later upper bounds apply (Spearman rho = -0.588, 90% CI [-0.868, -0.113], n = 10 frozen; -0.224, 90% CI [-0.796, 0.434] with upper bounds).
+[^gemma]: vLLM blog, ["Gemma 4" (Apr 2, 2026)](https://vllm.ai/blog/2026-04-02-gemma4): *"first-ever Day 0 support on Google TPUs, AMD GPUs, Intel XPUs."* Only baseline launch post on vLLM or LMSYS/SGLang to name TPU.
+[^tpu-auth]: Counted across PR authors, commit authors, and Co-authored-by trailers (no committers, mergers, or bots) via email domain, public GitHub org, profile employer, or same-PR account link.
+[^commits181]: Oct 20 to Nov 27 (01:12Z). Inherited upstream history and [Sync] commits excluded.
+[^radixark]: radixark.net (2 commits in closed, unmerged [sglang-torchtpu#2162](https://github.com/sgl-project/sglang-torchtpu/pull/2162)) redirects to radixark.com, confirming it's RadixArk. Doesn't change the 181-commit count (RadixArk = 0), since #2162 never merged and [#2434](https://github.com/sgl-project/sglang-torchtpu/pull/2434) is already Google. True RadixArk share could still be >0 among the 44 unattributed commits (mostly in sglang-torchtpu).
+[^ergo]: Committed from @google.com. [sglang-torchtpu#2779](https://github.com/sgl-project/sglang-torchtpu/pull/2779) merged Dec 15 (02:23Z); [vllm-torchtpu#4141](https://github.com/vllm-project/vllm-torchtpu/pull/4141) (also Google-opened) stayed open as of Dec 24.
+[^screen]: Screened 47 Hugging Face orgs (live OpenRouter open-weight orgs + baseline labs; 1,703 models through Dec 24) and cross-checked merged vLLM/SGLang model PRs.
+[^reused]: Kimi K3.1 ([sglang-torchtpu#1943](https://github.com/sgl-project/sglang-torchtpu/pull/1943), +8.5 h) = Kimi K3 + DSA indexer; Qwen4-35B-A3B ([vllm-torchtpu#4178](https://github.com/vllm-project/vllm-torchtpu/pull/4178), +12.9 h) maps in [vllm#71659](https://github.com/vllm-project/vllm/pull/71659) onto Qwen4ExpForConditionalGeneration (in engines since late Aug). Matches baseline reused-arch rule (GLM-5.3, Qwen 3.8). Neither follow-up PR has an attributable author.
+[^nov5]: SemiAnalysis, ["The Iron(wood) Throne"](https://newsletter.semianalysis.com/p/tpu-strikes-the-king) (Nov 5, 2026), cited day-0 TPU support for Kimi K3.1 and Muse Spark Open. K3.1 shipped first as a Docker image and merged in [sglang-torchtpu#1943](https://github.com/sgl-project/sglang-torchtpu/pull/1943) (+8.5 h after CUDA, author unattributed). Muse Spark Open shipped in the Oct 20 [sglang-torchtpu launch commit](https://github.com/sgl-project/sglang-torchtpu/commit/9a6eef1c) (initial code by unattributed hlFu, later work by Google).
+[^coverage]: DeepSeek V4.1 reached TPU Nov 16 ([sglang-torchtpu#2101](https://github.com/sgl-project/sglang-torchtpu/pull/2101), +67 d after CUDA, primatrix.ai + 6 Google co-authors). Leaving tencent/hy4 unmapped shifts Nov 11 TPU from 25.3% to 29.9% (Ascend 77.5% to 91.4%); Nov 21 (87.0%) and Nov 24 (77.3%) don't change. Caveats: OpenRouter is a selected sample, tokens aren't revenue, 13 weeks (May 11 to Aug 10, ex June 15) are missing, and post-Aug archives show only top 20 overall (bounds assume missing open models are all uncovered or all covered).
+[^docker]: [sglang#60943](https://github.com/sgl-project/sglang/pull/60943) (Dec 23) added GLM-5.4 cookbook recipes for NVIDIA, AMD, TPU7x, and T-HEAD while model PRs ([vllm#77220](https://github.com/vllm-project/vllm/pull/77220), [sglang#60922](https://github.com/sgl-project/sglang/pull/60922)) stayed open. Inkling-2-Small merged Dec 8 ([sglang-torchtpu#2674](https://github.com/sgl-project/sglang-torchtpu/pull/2674), CMU contributor), 6 days past its Dec 2 window; Google's [vllm-torchtpu#3651](https://github.com/vllm-project/vllm-torchtpu/pull/3651)–[3653](https://github.com/vllm-project/vllm-torchtpu/pull/3653) stayed open.

@@ -10,9 +10,193 @@
 <atom:link href="https://www.aadhavrajesh.com/writing.xml" rel="self" type="application/rss+xml"/>
 <description>Notes on measurement in the economics of AI.</description>
 <generator>quarto-1.10.18</generator>
-<lastBuildDate>Sun, 13 Dec 2026 05:00:00 GMT</lastBuildDate>
+<lastBuildDate>Sat, 26 Dec 2026 08:00:00 GMT</lastBuildDate>
 <item>
-  <title>Home Tamil, School Tamil: Diglossia in the International Tamil Academy Curriculum</title>
+  <title>TPU’s day-0 list is Google’s pick list</title>
+  <dc:creator>Aadhav Rajesh</dc:creator>
+  <link>https://www.aadhavrajesh.com/posts/tpu-day-0/</link>
+  <description><![CDATA[ 
+
+
+
+
+<p>In September 2026, SemiAnalysis predicted vLLM and SGLang maintainers would begin adding Google TPUs to their list of day-0 model support once TorchTPU matures.<sup>1</sup> Shortly after, on October 20, 2026, Google open-sourced TorchTPU alongside dedicated <code>vllm-torchtpu</code> and <code>sglang-torchtpu</code> repositories.<sup>2</sup></p>
+<p>When a lab drops a new open-weight model, Nvidia does not have to write the port itself. Instead, the labs and inference teams do the porting themselves on day 0. Now, as Google Cloud and neoclouds try to sell TPUs to external customers, will TorchTPU buy an ecosystem where maintainers add TPU by default, or will external clouds remain stuck waiting on Google’s porting queue?</p>
+<p>About two months out, my analysis of commit logs of these ports points squarely to Google writing the ports itself. Before we dive into the data, it’s worth noting this isn’t investment advice, just my read on the data.</p>
+<style>.tldr-box p:last-child{margin-bottom:0;}</style>
+<div class="tldr-box" style="background:#eceef2;border:1px solid #d5dbe3;border-radius:12px;padding:16px 20px;margin:1.25rem 0;">
+<p><strong>TLDR:</strong> Two months after TorchTPU, Google still writes ≥ 61% of commits for TPU ports, covering ~80% of open-model tokens. Neoclouds and external clouds selling TPU inference are left waiting for Google to offer support whenever a new open model takes off. I built a <a href="https://www.aadhavrajesh.com/tpu-support-tracker/">live tracker</a> to monitor when that changes.</p>
+</div>
+<section id="who-actually-writes-day-0-support" class="level2">
+<h2 class="anchored" data-anchor-id="who-actually-writes-day-0-support">Who actually writes day-0 support</h2>
+<div id="fig-baseline-authorship" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-baseline-authorship-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<iframe src="fig1_baseline_authorship.html" title="Baseline CUDA vs TPU authorship" width="100%" height="360" style="border:0;"></iframe>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-baseline-authorship-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: First upstream PR author for 13 new releases (Apr 2025 to Sep 2026). Hover for models.
+</figcaption>
+</figure>
+</div>
+<p>Before TorchTPU launched, I verified the first upstream PR for 13 new open-weight releases from April 2025 through September 2026.<sup>3</sup> On CUDA, 5 of the 13 merged before weights were even public, and zero had an attributable Nvidia author.<sup>4</sup> On TPU, every non-Google release lagged CUDA by more than 30 days (median 101.2 days), while Google’s own Gemma 4 landed in roughly one day.<sup>5</sup><sup>6</sup><sup>7</sup></p>
+<p><strong>TorchTPU did not change who actually provides TPU support.</strong> Across 181 upstream TPU model-support commits merged between October 20 and November 27 in <code>vllm-torchtpu</code>, <code>sglang-torchtpu</code>, <code>tpu-inference</code>, and <code>sglang-jax</code>, Google engineers wrote at least 60.8% (110 commits), while Inferact, RadixArk, and model labs combined accounted for 2 attributable commits (1.1%).<sup>8</sup><sup>9</sup></p>
+<div id="fig-commits-181" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-commits-181-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<iframe src="fig2_tpu_commits_181.html" title="Post-TorchTPU 181 model commits" width="100%" height="340" style="border:0;"></iframe>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-commits-181-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Author share of 181 post-TorchTPU model commits (Oct 20 to Nov 27, 2026).
+</figcaption>
+</figure>
+</div>
+<p>Even the only post-TorchTPU new architecture to reach TPU within two weeks of CUDA, Amazon’s Ergo (10.8 days after CUDA), was written by a Google engineer.<sup>10</sup> The one non-Google port, Inkling-2-Small, came from a CMU contributor 20 days after CUDA.</p>
+</section>
+<section id="googles-pick-list-for-tpu-support-works-until-a-new-architecture-breaks-out" class="level2">
+<h2 class="anchored" data-anchor-id="googles-pick-list-for-tpu-support-works-until-a-new-architecture-breaks-out">Google’s pick list for TPU support works, until a new architecture breaks out</h2>
+<p>On this blog, we’ve built a habit of not taking model counts at face value, and instead looking at token volume. So rather than worrying if minor Hugging Face uploads have TPU support, let’s look at whether TPUs serve the top 4 or 5 open models that drive real token volume.</p>
+<p>Since October 20, only 1 of 7 non-Google new architectures reached upstream TPU support within 14 days of CUDA (3 of 9 if you count reused-architecture follow-ups Kimi K3.1 and Qwen4, authors unattributed). Mistral 5 and Zhipu’s GLM-5.4 have yet to receive TPU model PRs.<sup>11</sup><sup>12</sup></p>
+<div id="fig-post-torchtpu-lag" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-post-torchtpu-lag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<iframe src="fig3_post_torchtpu_lag.html" title="Post-TorchTPU non-Google releases" width="100%" height="410" style="border:0;"></iframe>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-post-torchtpu-lag-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Days from CUDA merge to first TPU merge since Oct 20, 2026. Hover for PRs.
+</figcaption>
+</figure>
+</div>
+<p>In SemiAnalysis’s November 5 post, they report day-0 TPU support for Kimi K3.1 and Meta’s Muse Spark Open.<sup>13</sup> But after a closer look, Kimi K3.1 reuses K3’s architecture, so it is not a new architecture port, and Muse Spark Open was a launch model in the SGLang-TorchTPU repo that Google co-built. Both leaned on previous work, and did not provide TPU support from scratch.</p>
+<p>Looked at by demand, however, Google’s pick list works surprisingly well.<sup>14</sup></p>
+<div id="fig-coverage-index" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-coverage-index-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<iframe src="fig4_coverage_index.html" title="OpenRouter demand-weighted coverage index" width="100%" height="460" style="border:0;"></iframe>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-coverage-index-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Top-20 OpenRouter open-model token coverage, Oct 2025 to Nov 2026 (13-week gap uninterpolated).
+</figcaption>
+</figure>
+</div>
+<p>Google can buy roughly 80% open-model token coverage by targeting the largest releases (DeepSeek, Qwen, Kimi, Meta’s Muse Spark). However, this approach does not protect them against architecture churn. When Tencent’s Hy4-flash surged from 5.1% to 18.7% of mapped OpenRouter open-model demand between the Nov 21 and Nov 24 snapshots, both TPU and Ascend coverage dropped by 10 to 13 percentage points. If you’re an inference provider deciding between GPUs and TPUs, Google’s pick list approach means every new MoE or attention twist means waiting for Google’s internal prioritization queue.</p>
+</section>
+<section id="who-this-affects" class="level2">
+<h2 class="anchored" data-anchor-id="who-this-affects">Who this affects</h2>
+<p>The largest TPU buyers, Anthropic first, port their own models, so the delay in TPU support does not really affect them. The exposed buyers are neoclouds and clouds like OCI that want to sell other labs’ open-weight tokens on TPUs. For these buyers, TPU support is now high, but is sustained by Google engineering; on CUDA, the labs and engine teams do it without Nvidia.</p>
+<p>The porting budget itself is trivial for Google. The real risk for a TPU neocloud is timing and control: it cannot serve a breakout new architecture until Google decides to prioritize it, whereas on CUDA it never has to wait.</p>
+</section>
+<section id="heres-how-you-can-test-what-im-saying" class="level2">
+<h2 class="anchored" data-anchor-id="heres-how-you-can-test-what-im-saying">Here’s how you can test what I’m saying</h2>
+<p>Sixty-five days is too short a window to declare TorchTPU’s ecosystem permanently Google-bound. Mature compiler and serving stacks take a while to attract organic third-party maintainers, and the SGLang-TorchTPU launch post itself set Q1 2027 as its target for day-0 support.</p>
+<p>So, I built a live tracker (<a href="https://www.aadhavrajesh.com/tpu-support-tracker/">aadhavrajesh.com/tpu-support-tracker</a>) that monitors Hugging Face for new open-weight architectures (<code>&gt;= 10 GB</code>) and scans upstream vLLM, SGLang, and TorchTPU repositories daily. Every candidate PR is logged with commit-author evidence and verified by hand. Starting from publication day, my forward call is simple: of the next five non-Google new-architecture releases, at most two will receive upstream TPU support within 14 days of CUDA. If three or more arrive within 14 days, I’m wrong on timing; if non-Google maintainers write those ports, SemiAnalysis is right on who does the work.</p>
+<div id="fig-live-tracker" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-live-tracker-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<iframe src="https://www.aadhavrajesh.com/tpu-support-tracker/embed.html?view=scorecard" title="Live TPU support scorecard" width="100%" height="610" style="border:0;"></iframe>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-live-tracker-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Live scorecard of non-Google new-architecture releases (&gt;= 10 GB).
+</figcaption>
+</figure>
+</div>
+<p>If TorchTPU crosses that tipping point in 2027, the tracker will show it publicly. Until then, TPU day-0 support runs on Google’s schedule.</p>
+<details style="margin-top: 2rem; border-top: 1px solid #cbd5e1; padding-top: 0.75rem;">
+<summary style="cursor: pointer; font-size: 1.15rem; font-weight: 600; color: #334155;">Appendix</summary>
+<section id="definitions" class="level3">
+<h3 class="anchored" data-anchor-id="definitions">Definitions</h3>
+<p><code>T0</code> is the later of Hugging Face repo creation and first weight commit. Support time is the earlier of merge to <code>main</code> or the first tagged release containing the enabling commit. Relative gap is <code>platform gap - CUDA gap</code>, so <code>T0</code> measurement errors cancel. Docker images, vendor forks, and unmerged PRs are excluded from upstream <code>main</code> counts.</p>
+</section>
+<section id="alternative-scorecard-views" class="level3">
+<h3 class="anchored" data-anchor-id="alternative-scorecard-views">Alternative scorecard views</h3>
+<p>As of December 24, 2026:</p>
+<div id="tbl-scorecard-views" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[30,28,24,18]">
+<figure class="quarto-float quarto-float-tbl figure">
+<div aria-describedby="tbl-scorecard-views-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 28%">
+<col style="width: 24%">
+<col style="width: 18%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>View</th>
+<th>Scope</th>
+<th>Within 14d of CUDA</th>
+<th>Pending</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Post-TorchTPU (<code>T0 &gt;= Oct 20</code>)</td>
+<td>New architectures only</td>
+<td>1 of 7 (Ergo)</td>
+<td>Mistral 5, GLM-5.4</td>
+</tr>
+<tr class="even">
+<td>Post-TorchTPU + reused follow-ups</td>
+<td>Adds Kimi K3.1, Qwen4</td>
+<td>3 of 9</td>
+<td>Mistral 5, GLM-5.4</td>
+</tr>
+<tr class="odd">
+<td>Since SemiAnalysis Sept prediction</td>
+<td>New architectures only</td>
+<td>2 of 12 (Muse Spark, Ergo)</td>
+<td>Mistral 5, GLM-5.4</td>
+</tr>
+</tbody>
+</table>
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-tbl" id="tbl-scorecard-views-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Alternative scorecard counts under broader inclusion rules.
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="docker-images-and-cookbook-recipes" class="level3">
+<h3 class="anchored" data-anchor-id="docker-images-and-cookbook-recipes">Docker images and cookbook recipes</h3>
+<p>Vendor containers and cookbook recipes sometimes land ahead of upstream <code>main</code>. Inkling-2-Small had a TPU7x Docker image before <a href="https://github.com/sgl-project/sglang-torchtpu/pull/2674"><code>sglang-torchtpu#2674</code></a> merged on Dec 8 (+20.1 days after CUDA, CMU contributor); GLM-5.4 appeared in a day-0 cookbook PR (<a href="https://github.com/sgl-project/sglang/pull/60943"><code>sglang#60943</code></a>) on Dec 23 while model PRs remained open.<sup>15</sup> Bespoke recipes let early testers run a model, but they are vendor hand-holding that breaks across upgrades. Upstream <code>main</code> integration is what compounds.</p>
+</section>
+<section id="limits" class="level3">
+<h3 class="anchored" data-anchor-id="limits">Limits</h3>
+<p>Sample sizes are small (<code>n = 13</code> baseline, <code>n = 7</code> post-TorchTPU decided), so medians and hit rates are descriptive. AMD/ROCm is excluded because shared HIP code biases first platform-specific PR dates upward. All findings apply only to public open-weight serving stacks and do not measure in-house hyperscaler TPU workloads.</p>
+</section></details>
+
+
+</section>
+
+
+
+<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+
+<ol>
+<li id="fn1"><p>SemiAnalysis, <a href="https://newsletter.semianalysis.com/p/tpu-inferencex-full-steam">“TPU Inference Externalization Full Steam Ahead”</a> (Sept 2026), predicted vLLM/SGLang maintainers (Inferact, RadixArk) would add TPU to day-0 support once TorchTPU stabilized. See also their Ironwood TCO piece, <a href="https://newsletter.semianalysis.com/p/tpuv7-google-takes-a-swing-at-the">“TPUv7: Google Takes a Swing at the King”</a>.↩︎</p></li>
+<li id="fn2"><p>Both Oct 20 launch posts framed day-0 as a future goal. <a href="https://lmsys.org/blog/2026-10-20-sglang-torchtpu/">SGLang-TorchTPU</a>: <em>“From Q1 2027, our goal is Day 0 TPU support for new open models.”</em> <a href="https://vllm.ai/blog/2026-10-20-vllm-torchtpu">vLLM TorchTPU</a>: <em>“We want new open models from the major families … to run on TPU on the day they’re released.”</em>↩︎</p></li>
+<li id="fn3"><p>Frozen Nov 5 baseline (13 releases): DeepSeek V4/V4.1, Qwen 3/3.5, Kimi K2.5/K3, GLM 4.5/5, MiniMax M2/M3, gpt-oss, Gemma 4, Mistral Large 3. “New architecture” = unseen config.json architectures class in vLLM/SGLang. T0 = max(HF repo creation, first weight commit), except Kimi K2.5 (2026-01-27T06:31:35Z public announcement; weights committed privately Jan 1).↩︎</p></li>
+<li id="fn4"><p>Zero Nvidia authors doesn’t mean Nvidia spends nothing on vLLM/SGLang, only that Nvidia engineers didn’t author these 12 attributable PRs. The 7 engine-team PRs: 5 Inferact, 1 mixed Inferact + Sun Yat-sen Univ. (MiniMax M3), 1 RadixArk (gpt-oss). Inferact = vLLM maintainers; RadixArk = SGLang team.↩︎</p></li>
+<li id="fn5"><p>First platform-specific PR is an upper bound on when a model could run via shared code. Baseline TPU lag has no robust downward trend once later upper bounds apply (Spearman rho = -0.588, 90% CI [-0.868, -0.113], n = 10 frozen; -0.224, 90% CI [-0.796, 0.434] with upper bounds).↩︎</p></li>
+<li id="fn6"><p>vLLM blog, <a href="https://vllm.ai/blog/2026-04-02-gemma4">“Gemma 4” (Apr 2, 2026)</a>: <em>“first-ever Day 0 support on Google TPUs, AMD GPUs, Intel XPUs.”</em> Only baseline launch post on vLLM or LMSYS/SGLang to name TPU.↩︎</p></li>
+<li id="fn7"><p>Counted across PR authors, commit authors, and Co-authored-by trailers (no committers, mergers, or bots) via email domain, public GitHub org, profile employer, or same-PR account link.↩︎</p></li>
+<li id="fn8"><p>Oct 20 to Nov 27 (01:12Z). Inherited upstream history and [Sync] commits excluded.↩︎</p></li>
+<li id="fn9"><p>radixark.net (2 commits in closed, unmerged <a href="https://github.com/sgl-project/sglang-torchtpu/pull/2162">sglang-torchtpu#2162</a>) redirects to radixark.com, confirming it’s RadixArk. Doesn’t change the 181-commit count (RadixArk = 0), since #2162 never merged and <a href="https://github.com/sgl-project/sglang-torchtpu/pull/2434">#2434</a> is already Google. True RadixArk share could still be &gt;0 among the 44 unattributed commits (mostly in sglang-torchtpu).↩︎</p></li>
+<li id="fn10"><p>Committed from <span class="citation" data-cites="google.com">@google.com</span>. <a href="https://github.com/sgl-project/sglang-torchtpu/pull/2779">sglang-torchtpu#2779</a> merged Dec 15 (02:23Z); <a href="https://github.com/vllm-project/vllm-torchtpu/pull/4141">vllm-torchtpu#4141</a> (also Google-opened) stayed open as of Dec 24.↩︎</p></li>
+<li id="fn11"><p>Screened 47 Hugging Face orgs (live OpenRouter open-weight orgs + baseline labs; 1,703 models through Dec 24) and cross-checked merged vLLM/SGLang model PRs.↩︎</p></li>
+<li id="fn12"><p>Kimi K3.1 (<a href="https://github.com/sgl-project/sglang-torchtpu/pull/1943">sglang-torchtpu#1943</a>, +8.5 h) = Kimi K3 + DSA indexer; Qwen4-35B-A3B (<a href="https://github.com/vllm-project/vllm-torchtpu/pull/4178">vllm-torchtpu#4178</a>, +12.9 h) maps in <a href="https://github.com/vllm-project/vllm/pull/71659">vllm#71659</a> onto Qwen4ExpForConditionalGeneration (in engines since late Aug). Matches baseline reused-arch rule (GLM-5.3, Qwen 3.8). Neither follow-up PR has an attributable author.↩︎</p></li>
+<li id="fn13"><p>SemiAnalysis, <a href="https://newsletter.semianalysis.com/p/tpu-strikes-the-king">“The Iron(wood) Throne”</a> (Nov 5, 2026), cited day-0 TPU support for Kimi K3.1 and Muse Spark Open. K3.1 shipped first as a Docker image and merged in <a href="https://github.com/sgl-project/sglang-torchtpu/pull/1943">sglang-torchtpu#1943</a> (+8.5 h after CUDA, author unattributed). Muse Spark Open shipped in the Oct 20 <a href="https://github.com/sgl-project/sglang-torchtpu/commit/9a6eef1c">sglang-torchtpu launch commit</a> (initial code by unattributed hlFu, later work by Google).↩︎</p></li>
+<li id="fn14"><p>DeepSeek V4.1 reached TPU Nov 16 (<a href="https://github.com/sgl-project/sglang-torchtpu/pull/2101">sglang-torchtpu#2101</a>, +67 d after CUDA, primatrix.ai + 6 Google co-authors). Leaving tencent/hy4 unmapped shifts Nov 11 TPU from 25.3% to 29.9% (Ascend 77.5% to 91.4%); Nov 21 (87.0%) and Nov 24 (77.3%) don’t change. Caveats: OpenRouter is a selected sample, tokens aren’t revenue, 13 weeks (May 11 to Aug 10, ex June 15) are missing, and post-Aug archives show only top 20 overall (bounds assume missing open models are all uncovered or all covered).↩︎</p></li>
+<li id="fn15"><p><a href="https://github.com/sgl-project/sglang/pull/60943">sglang#60943</a> (Dec 23) added GLM-5.4 cookbook recipes for NVIDIA, AMD, TPU7x, and T-HEAD while model PRs (<a href="https://github.com/vllm-project/vllm/pull/77220">vllm#77220</a>, <a href="https://github.com/sgl-project/sglang/pull/60922">sglang#60922</a>) stayed open. Inkling-2-Small merged Dec 8 (<a href="https://github.com/sgl-project/sglang-torchtpu/pull/2674">sglang-torchtpu#2674</a>, CMU contributor), 6 days past its Dec 2 window; Google’s <a href="https://github.com/vllm-project/vllm-torchtpu/pull/3651">vllm-torchtpu#3651</a>–<a href="https://github.com/vllm-project/vllm-torchtpu/pull/3653">3653</a> stayed open.↩︎</p></li>
+</ol>
+</section></div> ]]></description>
+  <category>AI</category>
+  <category>chips</category>
+  <guid>https://www.aadhavrajesh.com/posts/tpu-day-0/</guid>
+  <pubDate>Sat, 26 Dec 2026 08:00:00 GMT</pubDate>
+</item>
+<item>
+  <title>Diglossia in the International Tamil Academy Curriculum</title>
   <dc:creator>Aadhav Rajesh</dc:creator>
   <link>https://www.aadhavrajesh.com/posts/tamil-diglossia/</link>
   <description><![CDATA[ 
@@ -142,11 +326,8 @@ addEventListener('resize',fitAll);addEventListener('load',fitAll);
 
  ]]></description>
   <category>language</category>
-  <category>Tamil</category>
-  <category>heritage learners</category>
-  <category>SLA</category>
   <guid>https://www.aadhavrajesh.com/posts/tamil-diglossia/</guid>
-  <pubDate>Sun, 13 Dec 2026 05:00:00 GMT</pubDate>
+  <pubDate>Sun, 13 Dec 2026 08:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Do exam leaks push young Indian men toward the manosphere?</title>
@@ -503,7 +684,7 @@ iframe.ws-fig { width: 100%; border: 0; display: block; margin: 0.5rem 0 1.75rem
 </section></div> ]]></description>
   <category>political economy</category>
   <guid>https://www.aadhavrajesh.com/posts/protest-maleness/</guid>
-  <pubDate>Sat, 10 Oct 2026 04:00:00 GMT</pubDate>
+  <pubDate>Sat, 10 Oct 2026 07:00:00 GMT</pubDate>
 </item>
 <item>
   <title>The bond market trusts an unbuilt data center more than the neocloud that rents it.</title>
@@ -759,7 +940,7 @@ Table&nbsp;2: The six bonds in the trade data, November 13, 2025 to October 2, 2
   <category>finance</category>
   <category>bonds</category>
   <guid>https://www.aadhavrajesh.com/posts/bond-market-neoclouds/</guid>
-  <pubDate>Mon, 05 Oct 2026 04:00:00 GMT</pubDate>
+  <pubDate>Mon, 05 Oct 2026 07:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Using Satellites to Find Human Trafficking in Fleets at Sea</title>
@@ -906,7 +1087,7 @@ Table&nbsp;2: The six bonds in the trade data, November 13, 2025 to October 2, 2
   <category>political economy</category>
   <category>interventions</category>
   <guid>https://www.aadhavrajesh.com/posts/fleets-not-boats/</guid>
-  <pubDate>Fri, 25 Sep 2026 04:00:00 GMT</pubDate>
+  <pubDate>Fri, 25 Sep 2026 07:00:00 GMT</pubDate>
 </item>
 <item>
   <title>One Announced Megawatt of AI Capacity Can Be 50% “More” than Another</title>
@@ -1098,7 +1279,7 @@ Figure&nbsp;3: Rent per kW of critical IT load per month, by the credit support 
   <category>AI</category>
   <category>energy economics</category>
   <guid>https://www.aadhavrajesh.com/posts/ai-datacenter-leases/</guid>
-  <pubDate>Thu, 24 Sep 2026 04:00:00 GMT</pubDate>
+  <pubDate>Thu, 24 Sep 2026 07:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Open and Closed LLMs on OpenRouter Are Not Substitutes</title>
@@ -1432,7 +1613,7 @@ Table&nbsp;2: Event study around frontier changes.
   <category>AI</category>
   <category>tokenomics</category>
   <guid>https://www.aadhavrajesh.com/posts/open-router/</guid>
-  <pubDate>Tue, 22 Sep 2026 04:00:00 GMT</pubDate>
+  <pubDate>Tue, 22 Sep 2026 07:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Empires and Friendships</title>
@@ -1920,7 +2101,7 @@ Table&nbsp;1: Regression results.
   <category>political economy</category>
   <category>networks</category>
   <guid>https://www.aadhavrajesh.com/posts/sci-colonial/</guid>
-  <pubDate>Mon, 21 Sep 2026 04:00:00 GMT</pubDate>
+  <pubDate>Mon, 21 Sep 2026 07:00:00 GMT</pubDate>
 </item>
 <item>
   <title>Prompting LLMs in the Arabic script is 2x cheaper if you speak Arabic vs. Acehnese</title>
@@ -2180,8 +2361,9 @@ Figure&nbsp;5
 </section></div> ]]></description>
   <category>tokenomics</category>
   <category>AI</category>
+  <category>language</category>
   <guid>https://www.aadhavrajesh.com/posts/token-premium/</guid>
-  <pubDate>Sat, 19 Sep 2026 04:00:00 GMT</pubDate>
+  <pubDate>Sat, 19 Sep 2026 07:00:00 GMT</pubDate>
   <media:content url="https://www.aadhavrajesh.com/posts/token-premium/figs/4_tokens_per_char.png" medium="image" type="image/png" height="105" width="144"/>
 </item>
 </channel>
