@@ -148,7 +148,10 @@ h3 { font-size: 1.06rem; margin-top: 2rem; font-family: $sans; font-weight: 600;
 .navbar #quarto-search {
   display: inline-flex;
   align-items: center;
-  margin-left: 0.9rem !important;
+  margin-left: 1.4rem !important;
+}
+.navbar #quarto-search.type-overlay .aa-Autocomplete {
+  width: auto !important;
 }
 .navbar #quarto-search .aa-Autocomplete,
 .navbar #quarto-search .aa-Form,
@@ -158,6 +161,7 @@ h3 { font-size: 1.06rem; margin-top: 2rem; font-family: $sans; font-weight: 600;
   align-items: center;
   height: auto !important;
   padding: 0 !important;
+  margin: 0 !important;
 }
 .navbar #quarto-search svg.aa-SubmitIcon,
 .navbar #quarto-search .aa-DetachedSearchButtonIcon svg {
