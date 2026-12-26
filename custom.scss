@@ -14,6 +14,8 @@ $link:  #1F5FA8;
 $body-bg:    $page;
 $body-color: $ink;
 $link-color: $link;
+$navbar-bg:  $page;
+$navbar-fg:  $muted;
 
 $font-family-sans-serif: $sans;
 $font-family-monospace:  "IBM Plex Mono", ui-monospace, monospace;
@@ -137,6 +139,16 @@ h3 { font-size: 1.06rem; margin-top: 2rem; font-family: $sans; font-weight: 600;
   font-size: 0.94rem;
 }
 .navbar .nav-link:hover { color: var(--ink) !important; }
+.navbar #quarto-search svg.aa-SubmitIcon,
+.navbar #quarto-search .aa-DetachedSearchButtonIcon svg {
+  color: var(--muted) !important;
+  width: 19px !important;
+  height: 19px !important;
+}
+.navbar #quarto-search:hover svg.aa-SubmitIcon,
+.navbar #quarto-search:hover .aa-DetachedSearchButtonIcon svg {
+  color: var(--ink) !important;
+}
 
 /* ---------- figures: fill the column, label centred below ---------- */
 
