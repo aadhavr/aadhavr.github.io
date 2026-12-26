@@ -14,10 +14,9 @@ toc: false
 
 # Aadhav Rajesh
 
-I'm an undergraduate at Georgetown University studying political economy. I'm interested in the political economy of development, cost structures of AI inference / tokenomics, and economic history.
+I’m an undergraduate at Georgetown University studying political economy. I’m interested in the political economy of development, global health and education, and the industrial organization of AI inference.
 
-This summer, I was a field research intern for [gui2de](https://gui2de.georgetown.edu) and the [What Works Hub for Global Education](https://www.wwhge.org/what-we-do/tanzania) in Dar es Salaam, Tanzania,
-embedded at the Tanzania Institute of Education. I'm also a Research Assistant for Professor Shareen Joshi, currently co-authoring and preparing a manuscript for journal submission.
+In January, I will join the U.S. Securities and Exchange Commission as a Division of Economic and Risk Analysis Intern. I’m a Research Assistant for Professor Shareen Joshi, currently preparing a paper for the IPSA World Congress. Last summer, I was a field research intern for [gui2de](https://gui2de.georgetown.edu/) and the [What Works Hub for Global Education](https://www.wwhge.org/what-we-do/tanzania) in Dar es Salaam, Tanzania, embedded at the Tanzania Institute of Education.
 
 In my free time, I like to [apply econometrics to forecast surf](https://github.com/aadhavr/campus-point-waves) and [play guitar with my friends](https://www.instagram.com/20somethingmusic/?__d=1%25252F).
 
@@ -28,3 +27,103 @@ In my free time, I like to [apply econometrics to forecast surf](https://github.
 :::
 
 :::
+
+::: {.home-sections}
+
+::: {.reveal-block}
+## Publications & Working Papers
+
+```{=html}
+<ul class="ledger">
+  <li class="ledger-row">
+    <span class="ledger-left">Dec 2026</span>
+    <div>
+      <div class="ledger-title"><a href="https://sciencepolitics.org/2026/12/07/when-aid-disappears-who-notices/" target="_blank" rel="noopener">When Aid Disappears, Who Notices?</a></div>
+      <div class="ledger-sub">With Shareen Joshi. <em>Science &amp; Politics</em>.</div>
+    </div>
+  </li>
+  <li class="ledger-row">
+    <span class="ledger-left">Oct 2026</span>
+    <div>
+      <div class="ledger-title">Donor Dependence and the Geography of News Attention</div>
+      <div class="ledger-sub">Working paper with A. Cheng, E. Brogley, and S. Joshi. <a href="https://github.com/aadhavr/gdelt-ra-replication/" target="_blank" rel="noopener">Replication</a></div>
+    </div>
+  </li>
+  <li class="ledger-row">
+    <span class="ledger-left">Oct 2026</span>
+    <div>
+      <div class="ledger-title">Does Development Finance Buy Visibility? China's Aid Diplomacy and International News Attention</div>
+      <div class="ledger-sub">With Shareen Joshi. Abstract accepted to the <a href="https://wc2027.ipsa.org/" target="_blank" rel="noopener">2027 IPSA World Congress in Rome</a>.</div>
+    </div>
+  </li>
+</ul>
+```
+:::
+
+::: {.reveal-block}
+## Selected Work
+
+```{=html}
+<ul class="selected-list">
+  <li class="selected-item">
+    <div class="selected-head">
+      <a class="selected-title" href="posts/tpu-day-0/">TPU's day-0 list is Google's pick list</a>
+      <span class="selected-date">Dec 2026</span>
+    </div>
+    <div class="selected-desc">Commit-level authorship audit of post-TorchTPU model ports across vLLM and SGLang, and a <a href="https://www.aadhavrajesh.com/tpu-support-tracker/" target="_blank" rel="noopener">live tracker</a>.</div>
+  </li>
+  <li class="selected-item">
+    <div class="selected-head">
+      <a class="selected-title" href="posts/bond-market-neoclouds/">The bond market trusts an unbuilt data center more than the neocloud that rents it</a>
+      <span class="selected-date">Oct 2026</span>
+    </div>
+    <div class="selected-desc">24,000+ FINRA TRACE trades comparing data-center debt against CoreWeave tenant credit spreads.</div>
+  </li>
+  <li class="selected-item">
+    <div class="selected-head">
+      <a class="selected-title" href="posts/protest-maleness/">Do exam leaks push young Indian men toward the manosphere?</a>
+      <span class="selected-date">Oct 2026</span>
+    </div>
+    <div class="selected-desc">Stacked event study and randomization inference across 640 Indian districts.</div>
+  </li>
+  <li class="selected-item">
+    <div class="selected-head">
+      <a class="selected-title" href="posts/ai-datacenter-leases/">One Announced Megawatt of AI Capacity Can Be 50% "More" than Another</a>
+      <span class="selected-date">Sep 2026</span>
+    </div>
+    <div class="selected-desc">41-lease panel built from 320 SEC filings measuring AI data-center rent per kW-month.</div>
+  </li>
+</ul>
+```
+:::
+
+:::
+
+```{=html}
+<script>
+(function () {
+  var blocks = document.querySelectorAll('.reveal-block');
+  if (!blocks.length) return;
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    blocks.forEach(function (b) { b.classList.add('is-visible'); });
+    return;
+  }
+  function check() {
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    if (window.scrollY < 24) {
+      blocks.forEach(function (b) { b.classList.remove('is-visible'); });
+      return;
+    }
+    blocks.forEach(function (b) {
+      var rect = b.getBoundingClientRect();
+      if (rect.top < vh * 0.88) {
+        b.classList.add('is-visible');
+      } else if (rect.top > vh * 0.96) {
+        b.classList.remove('is-visible');
+      }
+    });
+  }
+  window.addEventListener('scroll', check, { passive: true });
+})();
+</script>
+```

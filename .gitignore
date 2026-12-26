@@ -1,2 +1,4 @@
 /.quarto/
+/_archive/
+.DS_Store
 **/*.quarto_ipynb

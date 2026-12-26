@@ -239,15 +239,46 @@ blockquote {
 
 /* ---------- writing list ---------- */
 
-.quarto-listing-default .list-item {
-  border-bottom: 1px solid var(--rule);
-  padding: 1.3rem 0;
+#title-block-header:has(+ #listing-listing) {
+  margin-bottom: 0 !important;
 }
-.quarto-listing-default .listing-title {
+#title-block-header:has(+ #listing-listing) .quarto-title-meta {
+  padding-top: 0 !important;
+  margin-bottom: 0 !important;
+}
+#listing-listing.quarto-listing-container-default {
+  padding-top: 0 !important;
+  margin-top: 0 !important;
+}
+div.quarto-post {
+  border-bottom: 1px solid var(--rule);
+  margin-bottom: 0 !important;
+  padding: 1.1rem 0 !important;
+  gap: 1rem !important;
+}
+div.quarto-post .metadata {
+  flex: 0 0 105px !important;
+  margin-top: 0.15rem !important;
+}
+div.quarto-post .body {
+  flex: 1 1 auto !important;
+}
+div.quarto-post .body h3.listing-title {
   font-family: $serif;
   font-size: 1.1rem;
   font-weight: 600;
-  margin-bottom: 0.25rem;
+  margin-top: 0 !important;
+  margin-bottom: 0.25rem !important;
+}
+div.quarto-post .listing-description,
+div.quarto-post .listing-description p:last-child {
+  margin-bottom: 0 !important;
+}
+@media (max-width: 767.98px) {
+  div.quarto-post .metadata {
+    flex: 1 1 auto !important;
+    padding-bottom: 0 !important;
+  }
 }
 .quarto-listing-default .listing-title a { text-decoration: none; }
 .quarto-listing-default .listing-title a:hover { text-decoration: underline; }
@@ -323,37 +354,117 @@ main.content > p:first-of-type {
 .bio-text h1 { font-size: 1.85rem; margin: -0.3rem 0 1.2rem; }
 .bio-links {
   font-size: 0.86rem;
-  margin-top: 2.1rem;
-  padding-top: 1rem;
+  margin-top: 1.8rem;
+  padding-top: 0.9rem;
   border-top: 1px solid var(--rule);
   color: var(--muted);
 }
 .bio-links a { text-decoration: none; }
 .bio-links a:hover { text-decoration: underline; }
 
+.home-sections {
+  max-width: 960px;
+  margin: 4.2rem auto 0;
+  padding: 0 1.5rem;
+}
+.reveal-block {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.reveal-block.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+.home-sections h2 {
+  font-size: 1.06rem;
+  font-weight: 500;
+  color: #3a4048;
+  letter-spacing: -0.01em;
+  margin-top: 2.8rem;
+  margin-bottom: 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+.ledger {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+.ledger-row {
+  display: grid;
+  grid-template-columns: 155px 1fr;
+  gap: 1.5rem;
+  align-items: baseline;
+  padding: 0.95rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+.ledger-row:last-child { border-bottom: none; }
+.ledger-left {
+  font-size: 0.8rem;
+  color: #6e7681;
+  font-variant-numeric: tabular-nums;
+}
+.ledger-title {
+  font-weight: 500;
+  font-size: 0.97rem;
+  color: #2d333b;
+  line-height: 1.38;
+}
+.ledger-title a {
+  font-weight: 500;
+  color: $link;
+  text-decoration: none;
+}
+.ledger-title a:hover { text-decoration: underline; }
+.ledger-sub {
+  font-size: 0.85rem;
+  color: #656d76;
+  margin-top: 0.22rem;
+  line-height: 1.48;
+}
+
+.selected-list {
+  list-style: none;
+  padding: 0;
+  margin: 0.35rem 0 0;
+}
+.selected-item {
+  padding: 0.7rem 0;
+}
+.selected-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+}
+.selected-title {
+  font-weight: 500;
+  font-size: 0.97rem;
+  color: #2d333b;
+  text-decoration: none;
+  line-height: 1.38;
+}
+.selected-title:hover {
+  color: $link;
+  text-decoration: underline;
+}
+.selected-date {
+  font-size: 0.78rem;
+  color: #6e7681;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+.selected-desc {
+  font-size: 0.85rem;
+  color: #656d76;
+  margin-top: 0.18rem;
+  line-height: 1.48;
+}
+
 @media (max-width: 800px) {
   .bio { grid-template-columns: 1fr; gap: 1.7rem; }
   .bio-photo img { width: 180px; height: 180px; }
-}
-
-/* ---------- navbar: Wordle-green glow (#6AAA64) behind the Givedle link ----------
-   Paste at the end of custom.scss (in the scss:rules section). Replaces the earlier versions.
-   The text keeps the normal navbar colours (muted, ink on hover); only the glow is green. */
-.navbar .nav-link[href*="givedle/"] .menu-text {
-  text-shadow:
-    0 0 4px  rgba(106, 170, 100, 0.75),
-    0 0 10px rgba(106, 170, 100, 0.7),
-    0 0 20px rgba(106, 170, 100, 0.45);
-  transition: text-shadow 0.25s ease;
-}
-.navbar .nav-link[href*="givedle/"]:hover .menu-text {
-  text-shadow:
-    0 0 4px  rgba(106, 170, 100, 0.95),
-    0 0 12px rgba(106, 170, 100, 0.9),
-    0 0 26px rgba(106, 170, 100, 0.6);
-}
-/* after today's game is finished (class set by givedle-nav.html), no glow at all */
-html.givedle-played .navbar .nav-link[href*="givedle/"] .menu-text,
-html.givedle-played .navbar .nav-link[href*="givedle/"]:hover .menu-text {
-  text-shadow: none;
+  .ledger-row { grid-template-columns: 1fr; gap: 0.2rem; }
+  .selected-head { flex-direction: column; gap: 0.1rem; }
 }
