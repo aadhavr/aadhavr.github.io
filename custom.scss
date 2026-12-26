@@ -140,15 +140,18 @@ h3 { font-size: 1.06rem; margin-top: 2rem; font-family: $sans; font-weight: 600;
   display: inline-flex;
   align-items: center;
   color: var(--muted) !important;
-  padding: 0 0 0 1.4rem;
+  padding: 0 0 0 1.25rem !important;
   font-size: 0.94rem;
   line-height: 1;
 }
 .navbar .nav-link:hover { color: var(--ink) !important; }
+.navbar .quarto-navbar-tools:empty {
+  display: none !important;
+}
 .navbar #quarto-search {
   display: inline-flex;
   align-items: center;
-  margin-left: 1.4rem !important;
+  margin-left: 1.25rem !important;
 }
 .navbar #quarto-search.type-overlay .aa-Autocomplete {
   width: auto !important;
@@ -156,12 +159,16 @@ h3 { font-size: 1.06rem; margin-top: 2rem; font-family: $sans; font-weight: 600;
 .navbar #quarto-search .aa-Autocomplete,
 .navbar #quarto-search .aa-Form,
 .navbar #quarto-search .aa-InputWrapperPrefix,
-.navbar #quarto-search .aa-SubmitButton {
+.navbar #quarto-search .aa-SubmitButton,
+.navbar #quarto-search .aa-DetachedSearchButton {
   display: inline-flex;
   align-items: center;
   height: auto !important;
+  width: auto !important;
+  min-width: 0 !important;
   padding: 0 !important;
   margin: 0 !important;
+  border: 0 !important;
 }
 .navbar #quarto-search svg.aa-SubmitIcon,
 .navbar #quarto-search .aa-DetachedSearchButtonIcon svg {
